@@ -1,0 +1,6209 @@
+/* ============================================================
+   OTHERWISE | CSS 목차
+   검색: Ctrl + F → 섹션 기호 또는 기능명
+   ------------------------------------------------------------
+   [A] 기본 설정 / RESET
+   [B] 메인페이지 / HEADER & MAIN HERO
+   [C] 작은 사람들의 세계 / LIFE BENEATH THE FLOOR
+   [D] 두 가지 시선 / ONE OBJECT, TWO PERSPECTIVES
+   [E] 오브젝트 전시 / THE BORROWED OBJECT COLLECTION
+   [F] 물건의 재해석 / REINTERPRETATION PROCESS
+   [G] 오브젝트 확대 / BEYOND ITS PURPOSE
+   [H] 아이디어 입력 / WHAT WOULD YOU MAKE OF IT?
+   [I] 아이디어 모음 / IDEA ARCHIVE
+   [J] 하단 정보 / FOOTER
+   ------------------------------------------------------------
+   BASE = 기본 스타일 / TABLET = 중간 화면 / MOBILE = 모바일
+   ACCESSIBILITY = 접근성 / TOUCH = 터치 기기
+   각 반응형 스타일은 해당 섹션 안에 위치합니다.
+============================================================ */
+
+/* ============================================================
+   [A] 기본 설정 / RESET
+============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #20201e;
+    color: #eeeeee;
+    font-family: "SUIT Variable", "Noto Sans KR", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ============================================================
+   [B] 메인페이지 / HEADER & MAIN HERO
+============================================================ */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+}
+
+.header-inner {
+    width: 87%;
+    max-width: 1440px;
+    height: 110px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 로그인 메뉴 제거 후 주 메뉴를 가운데 정렬 */
+.header-inner>nav {
+    margin-inline: auto;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+nav {
+    display: flex;
+    gap: 46px;
+}
+
+nav a {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+nav a:hover {
+    color: #ed7813;
+}
+
+
+/* B-BASE-01 | 메인 화면 전체 */
+
+.hero {
+    position: relative;
+    width: 100%;
+
+    height: 100vh;
+    min-height: 850px;
+    max-height: 1050px;
+
+    background-color: #20201e;
+    overflow: hidden;
+}
+
+.hero-inner {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+
+    margin: 0 auto;
+    z-index: 3;
+}
+
+
+/* B-BASE-02 | 배경 이미지 */
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    z-index: 0;
+}
+
+
+/* B-BASE-03 | 반투명 배경 박스 */
+
+.glass-panels {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glass-panel {
+    position: absolute;
+
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 타이틀 뒤 */
+.glass-panel-1 {
+    top: 17%;
+    left: 0;
+
+    width: 100%;
+    height: 24%;
+}
+
+/* 중앙 영역 */
+.glass-panel-2 {
+    top: 43%;
+    left: 0;
+
+    width: 100%;
+    height: 12%;
+}
+
+/* 하단 영역 */
+.glass-panel-3 {
+    top: 58%;
+    left: 0;
+
+    width: 100%;
+    height: 12%;
+}
+
+
+/* B-BASE-04 | 배경 가로 구분선 */
+
+.background-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.background-lines span {
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background-color: rgba(220, 220, 220, 0.2);
+}
+
+.background-lines span:nth-child(1) {
+    top: 17%;
+}
+
+.background-lines span:nth-child(2) {
+    top: 41%;
+}
+
+.background-lines span:nth-child(3) {
+    top: 55%;
+}
+
+.background-lines span:nth-child(4) {
+    top: 70%;
+}
+
+
+/* B-BASE-05 | 메인 제목 */
+
+.main-title {
+    position: absolute;
+
+    top: 19%;
+    left: 6.5%;
+
+    z-index: 4;
+
+    font-size: 90px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -3px;
+
+    pointer-events: none;
+
+    animation: titleMove 1s ease;
+}
+
+
+/* B-BASE-06 | 오브젝트 공통 설정 */
+
+.hero-objects {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hero-object {
+    position: absolute;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    opacity: 0;
+    animation: imageAppear 1s ease forwards;
+}
+
+.hero-object img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transition: filter 0.3s ease;
+}
+
+/* B-BASE-06 | PC·모바일 공통 클릭/터치 선택 컨트롤 */
+.hero .hero-object-radio {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+
+/* 빈 공간 클릭·터치 시 닫기 */
+.hero .hero-clear {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: auto;
+}
+
+/* 이미지 전체를 클릭·터치 영역으로 사용 */
+.hero .hero-object-open,
+.hero .hero-object-close {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hero .hero-object-open {
+    display: block;
+}
+
+.hero .hero-object-close {
+    display: none;
+}
+
+/* 선택된 이미지 다시 클릭·터치 시 닫기 */
+.hero .hero-object:has(> .hero-object-radio:checked)>.hero-object-open {
+    display: none;
+}
+
+.hero .hero-object:has(> .hero-object-radio:checked)>.hero-object-close {
+    display: block;
+}
+
+.hero .hero-object:has(> .hero-object-radio:focus-visible) {
+    outline: 1px solid #ed7813;
+}
+
+@media (min-width: 701px) {
+    .hero-object:hover img {
+        filter:
+            brightness(1.08) drop-shadow(0 0 8px #ed781355);
+    }
+
+    .hero-object:hover,
+    .hero-object:focus {
+        z-index: 35;
+    }
+}
+
+.hero-object:focus-visible {
+    outline: 1px solid #ed7813;
+}
+
+
+/* B-BASE-07 | 오브젝트별 크기와 위치 */
+
+/* LEAF */
+
+.hero-leaf {
+    top: 12%;
+    left: 35%;
+
+    width: 535px;
+    max-width: 38%;
+    aspect-ratio: 535 / 265;
+
+    z-index: 9;
+    animation-delay: 0.2s;
+
+    --point-x: 55%;
+    --point-y: 55%;
+}
+
+/* TISSUE */
+
+.hero-tissue {
+    top: 30%;
+    left: 42%;
+
+    width: 510px;
+    max-width: 36%;
+    aspect-ratio: 510 / 275;
+
+    z-index: 8;
+    animation-delay: 0.4s;
+
+    --point-x: 55%;
+    --point-y: 45%;
+}
+
+/* SUGAR CUBE */
+
+.hero-sugar-cube {
+    top: 47%;
+    left: 50%;
+
+    width: 235px;
+    max-width: 19%;
+    aspect-ratio: 235 / 180;
+
+    z-index: 10;
+    animation-delay: 0.6s;
+
+    --point-x: 50%;
+    --point-y: 55%;
+}
+
+/* CLOTHESPIN */
+
+.hero-clothespin {
+    top: 51%;
+    left: 35%;
+
+    width: 360px;
+    max-width: 30%;
+    aspect-ratio: 360 / 230;
+
+    z-index: 11;
+    animation-delay: 0.8s;
+
+    --point-x: 32%;
+    --point-y: 45%;
+}
+
+/* ADHESIVE TAPE */
+
+.hero-adhesive-tape {
+    top: 69%;
+    left: 45%;
+
+    width: 330px;
+    max-width: 29%;
+    aspect-ratio: 330 / 250;
+
+    z-index: 7;
+    animation-delay: 1s;
+
+    --point-x: 48%;
+    --point-y: 45%;
+}
+
+/* SEWING PIN */
+
+.hero-sewing-pin {
+    top: 27%;
+    left: 36%;
+
+    width: 190px;
+    max-width: 16%;
+    aspect-ratio: 190 / 270;
+
+    z-index: 6;
+    animation-delay: 0.5s;
+
+    --point-x: 50%;
+    --point-y: 30%;
+}
+
+
+/* B-BASE-08 | 주황색 포인트 */
+
+.hero-point {
+    position: absolute;
+
+    left: var(--point-x);
+    top: var(--point-y);
+
+    width: 14px;
+    height: 14px;
+
+    background-color: #ed7813;
+    border: 1px solid white;
+    box-shadow: 0 0 0 4px #20201e99;
+
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s;
+
+    pointer-events: none;
+}
+
+@media (min-width: 701px) {
+    .hero-object:hover .hero-point {
+        transform: translate(-50%, -50%) scale(1.25);
+    }
+}
+
+
+/* B-BASE-09 | 연결선 */
+
+.hero-connector {
+    display: none;
+    position: absolute;
+
+    left: var(--point-x);
+    top: var(--point-y);
+
+    width: 220px;
+    height: 90px;
+
+    z-index: 15;
+    pointer-events: none;
+}
+
+.hero-connector span {
+    position: absolute;
+    display: block;
+
+    height: 1px;
+    background-color: #bcbcb7;
+}
+
+/* 첫 번째 수평선 */
+
+.hero-connector .connector-line-1 {
+    top: 0;
+    left: 0;
+    width: 65px;
+}
+
+/* 대각선 */
+
+.hero-connector .connector-line-2 {
+    top: 0;
+    left: 65px;
+
+    width: 70px;
+
+    transform: rotate(-40deg);
+    transform-origin: left center;
+}
+
+/* 마지막 수평선 */
+
+.hero-connector .connector-line-3 {
+    top: -45px;
+    left: 118px;
+
+    width: 92px;
+}
+
+/* 오른쪽 */
+
+.hero-connector-right {
+    transform: none;
+}
+
+/* 왼쪽 */
+
+.hero-connector-left {
+    transform: scaleX(-1);
+    transform-origin: left top;
+}
+
+
+/* B-BASE-10 | 설명 박스 — PC·모바일 공통 오각형 및 텍스트 */
+
+.hero-info {
+    display: none;
+    position: absolute;
+
+    width: 240px;
+    min-height: 145px;
+
+    padding: 8px;
+
+    background: #20201eae;
+    border: none;
+    backdrop-filter: blur(5px);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 80% 100%, 0 100%);
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* 오각형 외곽선 전체: 다섯 변을 연결한 단일 SVG */
+.hero .hero-object .hero-info::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 100,0 100,70 80,100 0,100' fill='none' stroke='%23dddddd' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero .hero-object .hero-info h3 {
+    position: relative;
+    z-index: 1;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    padding: 10px 12px;
+
+    background-color: #ed7813;
+    color: #ffffff;
+
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.hero .hero-object .hero-info p {
+    position: relative;
+    z-index: 1;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    margin-top: 22px;
+    padding: 0 5px 12px;
+
+    color: #ed7813;
+
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/* 오른쪽 설명 */
+
+.hero-info-right {
+    left: calc(var(--point-x) + 210px);
+    top: calc(var(--point-y) - 60px);
+}
+
+/* 왼쪽 설명 */
+
+.hero-info-left {
+    right: calc(100% - var(--point-x) + 210px);
+    top: calc(var(--point-y) - 60px);
+}
+
+/* 각설탕 설명 */
+
+.hero-sugar-cube .hero-info {
+    top: calc(var(--point-y) - 145px);
+}
+
+
+/* B-BASE-11 | PC 호버 안내선 / 클릭 설명 박스 */
+
+@media (min-width: 701px) {
+
+    /* 오브젝트별 기본 이름 (hero-object 하위) */
+    .hero .hero-leaf {
+        --object-name: 'Leaf';
+    }
+
+    .hero .hero-tissue {
+        --object-name: 'Tissue';
+    }
+
+    .hero .hero-sugar-cube {
+        --object-name: 'Sugar Cube';
+    }
+
+    .hero .hero-clothespin {
+        --object-name: 'Clothespin';
+    }
+
+    .hero .hero-adhesive-tape {
+        --object-name: 'Adhesive Tape';
+    }
+
+    .hero .hero-sewing-pin {
+        --object-name: 'Sewing Pin';
+    }
+
+    /* 화면 너비에 맞춰 연결선 길이 조절 */
+    .hero .hero-object {
+        --connector-length: clamp(75px, calc(25vw - 100px), 210px);
+    }
+
+    /* 기본 상태: 연결선과 이름 숨김 */
+    .hero .hero-object .hero-connector {
+        display: none;
+        width: var(--connector-length);
+    }
+
+    /* 호버 또는 키보드 포커스: 연결선과 이름 표시 */
+    .hero .hero-object:hover .hero-connector,
+    .hero .hero-object:focus-visible .hero-connector,
+    .hero .hero-object:has(> .hero-object-radio:focus-visible) .hero-connector,
+    .hero .hero-object:has(> .hero-object-radio:checked) .hero-connector {
+        display: block;
+    }
+
+    .hero .hero-connector .connector-line-1 {
+        width: 31%;
+    }
+
+    .hero .hero-connector .connector-line-2 {
+        left: 31%;
+        width: 33.333%;
+    }
+
+    .hero .hero-connector .connector-line-3 {
+        left: 56.53%;
+        top: calc(var(--connector-length) * -0.21426);
+        width: 43.47%;
+    }
+
+    /* 연결선 끝의 주황색 오브젝트 이름 */
+    .hero .hero-connector .connector-line-3::after {
+        content: var(--object-name);
+        position: absolute;
+        right: 0;
+        bottom: 6px;
+        color: #ed7813;
+        font-size: clamp(12px, 1.25vw, 18px);
+        font-weight: 400;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* 왼쪽 연결선의 글자는 정상 방향으로 표시 */
+    .hero .hero-connector-left .connector-line-3::after {
+        transform: scaleX(-1);
+    }
+
+    /* 설명 박스는 연결선 끝에 맞춰 배치 */
+    .hero .hero-object .hero-info-right {
+        left: calc(var(--point-x) + var(--connector-length));
+        right: auto;
+        top: calc(var(--point-y) - var(--connector-length) * 0.21426 - 15px);
+    }
+
+    .hero .hero-object .hero-info-left {
+        left: auto;
+        right: calc(100% - var(--point-x) + var(--connector-length));
+        top: calc(var(--point-y) - var(--connector-length) * 0.21426 - 15px);
+    }
+
+    /* 기본 상태: 오각형 설명 박스 숨김 */
+    .hero .hero-object .hero-info {
+        display: none;
+    }
+
+    /* 클릭으로 선택된 오브젝트: 설명 박스 표시 */
+    .hero .hero-object:has(> .hero-object-radio:checked) {
+        z-index: 45;
+    }
+
+    .hero .hero-object:has(> .hero-object-radio:checked) .hero-info {
+        display: block;
+        animation: infoAppear 0.3s ease;
+    }
+
+    /* 클릭한 상태에서만 이름 숨김 (연결선 유지) */
+    .hero .hero-object:has(> .hero-object-radio:checked) .connector-line-3::after {
+        visibility: hidden;
+    }
+}
+
+
+/* B-BASE-12 | 하단 버튼 */
+
+.main-buttons {
+    position: absolute;
+
+    left: 6.5%;
+    bottom: 9%;
+
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.button {
+    display: inline-block;
+
+    width: fit-content;
+    padding: 12px 24px;
+
+    border: 1px solid #eeeeee;
+    border-radius: 50px;
+
+    font-size: 22px;
+    font-weight: 300;
+
+    transition: background-color 0.3s;
+}
+
+.button-gray {
+    background-color: #55555599;
+}
+
+.button-orange {
+    background-color: #92551f;
+}
+
+.button-gray:hover {
+    background-color: #777777;
+}
+
+.button-orange:hover {
+    background-color: #ed7813;
+}
+
+
+/* B-BASE-13 | 하단 소개 문구 */
+
+.main-description {
+    position: absolute;
+
+    right: 6.5%;
+    bottom: 9%;
+
+    width: 330px;
+
+    z-index: 3;
+    text-align: right;
+}
+
+.main-description h3 {
+    margin-bottom: 22px;
+
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.main-description p {
+    font-size: 18px;
+    font-weight: 100;
+    line-height: 1.65;
+}
+
+
+/* B-BASE-14 | 등장 애니메이션 */
+
+@keyframes titleMove {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes infoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ------------------------------------------------------------
+   B-TABLET-1200 | 작은 PC (1200px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1200px) {
+
+    .header-inner {
+        width: 90%;
+        height: 90px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 25px;
+    }
+
+    nav a {
+        font-size: 16px;
+    }
+
+    .main-title {
+        font-size: 68px;
+    }
+
+    .hero-leaf {
+        width: 470px;
+        left: 34%;
+    }
+
+    .hero-tissue {
+        width: 440px;
+        left: 42%;
+    }
+
+    .hero-sugar-cube {
+        width: 205px;
+        left: 49%;
+    }
+
+    .hero-clothespin {
+        width: 320px;
+        left: 34%;
+    }
+
+    .hero-adhesive-tape {
+        width: 290px;
+        left: 44%;
+    }
+
+    .hero-sewing-pin {
+        width: 170px;
+        left: 35%;
+    }
+
+    /* 작은 화면에서 설명 위치 변경 */
+
+    .hero-object .hero-info {
+        width: 180px;
+        min-height: 110px;
+        padding: 6px;
+    }
+
+    .hero .hero-object .hero-info h3 {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .hero .hero-object .hero-info p {
+        font-size: 11px;
+        margin-top: 12px;
+    }
+
+    .main-description {
+        width: 290px;
+    }
+
+    .main-description h3 {
+        font-size: 16px;
+    }
+
+    .main-description p {
+        font-size: 15px;
+    }
+
+    .button {
+        font-size: 17px;
+        padding: 10px 20px;
+    }
+
+}
+
+/* B-TABLET-980 | 작은 PC (980px 이하) */
+@media (max-width: 980px) {
+
+    .hero {
+        min-height: 800px;
+    }
+
+    .main-title {
+        top: 20%;
+        left: 5%;
+        font-size: 55px;
+    }
+
+    .header-inner {
+        width: 92%;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero-leaf {
+        left: 32%;
+        max-width: 40%;
+    }
+
+    .hero-tissue {
+        left: 41%;
+        max-width: 38%;
+    }
+
+    .hero-sugar-cube {
+        left: 49%;
+        max-width: 20%;
+    }
+
+    .hero-clothespin {
+        left: 32%;
+        max-width: 32%;
+    }
+
+    .hero-adhesive-tape {
+        left: 42%;
+        max-width: 31%;
+    }
+
+    .hero-sewing-pin {
+        left: 35%;
+        max-width: 17%;
+    }
+
+    .main-description {
+        width: 245px;
+    }
+
+    .main-description h3 {
+        font-size: 14px;
+    }
+
+    .main-description p {
+        font-size: 12px;
+    }
+
+    .main-buttons {
+        left: 5%;
+    }
+
+    .button {
+        font-size: 15px;
+        padding: 9px 16px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   B-MOBILE | 모바일 메인페이지 (700px 이하)
+------------------------------------------------------------ */
+header .mobile-menu {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    /* B-MOBILE-01 | 헤더 및 햄버거 메뉴 */
+    .header-inner {
+        width: 89.5%;
+        height: 11vw;
+        min-height: 44px;
+    }
+
+    .header-inner>nav {
+        display: none;
+    }
+
+    .header-inner>.logo {
+        font-size: 4vw;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+    }
+
+    header .mobile-menu {
+        display: block;
+        position: relative;
+    }
+
+    .mobile-menu summary {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 34px;
+        min-height: 34px;
+        justify-content: center;
+        align-items: flex-end;
+        cursor: pointer;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-menu summary span {
+        display: block;
+        height: 2px;
+        width: 17px;
+        border-radius: 2px;
+        background: #fff;
+    }
+
+    .mobile-menu summary span:last-child {
+        width: 12px;
+        align-self: flex-end;
+        margin-right: 5px;
+    }
+
+    .mobile-menu nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 145px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+        background: #20201e;
+        border: 1px solid #777;
+    }
+
+    .mobile-menu:not([open]) nav {
+        display: none;
+    }
+
+    .mobile-menu nav a {
+        font-size: 14px;
+    }
+
+    /* B-MOBILE-02 | 메인 배경과 제목 — 390 × 584 시안 비율 */
+    .hero {
+        height: 150vw;
+        min-height: 0;
+        max-height: none;
+        background: #20201e url('assets/hero-background.png') center / cover no-repeat;
+        overflow: hidden;
+    }
+
+    .hero-inner {
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero .background,
+    .hero-inner>img {
+        display: none;
+    }
+
+    .hero .glass-panel {
+        background: rgba(255, 255, 255, .045);
+        border-color: rgba(255, 255, 255, .09);
+        backdrop-filter: blur(3px);
+    }
+
+    .hero .glass-panel-1 {
+        top: 26%;
+        height: 16.7%;
+    }
+
+    .hero .glass-panel-2 {
+        top: 44%;
+        height: 8.4%;
+    }
+
+    .hero .glass-panel-3 {
+        top: 54.3%;
+        height: 8.2%;
+    }
+
+    .hero .background-lines {
+        display: none;
+    }
+
+    .hero .main-title {
+        top: 9.3%;
+        left: 5.4%;
+        font-size: 10.3vw;
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+    }
+
+    /* B-MOBILE-03 | 오브젝트 위치 */
+    .hero .hero-objects {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero .hero-object {
+        max-width: none;
+        opacity: 1;
+        animation: none;
+    }
+
+    .hero .hero-leaf {
+        top: 25.6%;
+        left: 34%;
+        width: 32%;
+        --point-x: 65%;
+        --point-y: 55%;
+    }
+
+    .hero .hero-tissue {
+        top: 34.4%;
+        left: 44%;
+        width: 29%;
+    }
+
+    .hero .hero-sewing-pin {
+        top: 32.5%;
+        left: 38%;
+        width: 18%;
+        z-index: 13;
+        --point-x: 28%;
+        --point-y: 15%;
+    }
+
+    .hero .hero-sugar-cube {
+        top: 42.8%;
+        left: 49%;
+        width: 17%;
+        z-index: 12;
+        --point-x: 32%;
+        --point-y: 55%;
+    }
+
+    .hero .hero-clothespin {
+        top: 45%;
+        left: 34%;
+        width: 28%;
+        --point-x: 20%;
+        --point-y: 46%;
+    }
+
+    .hero .hero-adhesive-tape {
+        top: 54%;
+        left: 45%;
+        width: 26%;
+        --point-x: 17%;
+        --point-y: 82%;
+    }
+
+    .hero .hero-point {
+        width: 6px;
+        height: 6px;
+        border: 1px solid #fff8;
+        box-shadow: 0 0 0 2px #ffffff28;
+        z-index: 2;
+    }
+
+    .hero .hero-tissue:not(:has(> .hero-object-radio:checked)) .hero-point,
+    .hero .hero-sewing-pin:not(:has(> .hero-object-radio:checked)) .hero-point {
+        opacity: 0;
+    }
+
+    .hero .hero-sugar-cube .hero-point {
+        box-shadow: none;
+    }
+
+    /* B-MOBILE-04 | 기본 상태 — 물건명과 연결선 */
+    .hero .hero-object .hero-connector {
+        display: none;
+    }
+
+    .hero .hero-leaf:not(:has(> .hero-object-radio:checked)) .hero-connector,
+    .hero .hero-clothespin:not(:has(> .hero-object-radio:checked)) .hero-connector,
+    .hero .hero-adhesive-tape:not(:has(> .hero-object-radio:checked)) .hero-connector {
+        display: block;
+        width: 38vw;
+        height: 8vw;
+    }
+
+    .hero .hero-connector .connector-line-1 {
+        width: 9vw;
+    }
+
+    .hero .hero-connector .connector-line-2 {
+        left: 9vw;
+        width: 8vw;
+        transform: rotate(-40deg);
+    }
+
+    .hero .hero-connector .connector-line-3 {
+        left: 15.13vw;
+        top: -5.14vw;
+        width: 18vw;
+    }
+
+    .hero .hero-leaf::after,
+    .hero .hero-clothespin::after,
+    .hero .hero-adhesive-tape::after {
+        position: absolute;
+        color: #ed7813;
+        font-size: 2.6vw;
+        line-height: 1;
+        white-space: nowrap;
+        pointer-events: none;
+        top: calc(var(--point-y) - 7.8vw);
+        z-index: 16;
+    }
+
+    .hero .hero-leaf::after {
+        content: 'Leaf';
+        left: calc(var(--point-x) + 31.5vw);
+    }
+
+    .hero .hero-clothespin::after {
+        content: 'Clothespin';
+        right: calc(100% - var(--point-x) + 22vw);
+    }
+
+    .hero .hero-adhesive-tape::after {
+        content: 'Adhesive Tape';
+        right: calc(100% - var(--point-x) + 17vw);
+    }
+
+    .hero .hero-clothespin .hero-connector .connector-line-3 {
+        width: 18vw;
+    }
+
+    .hero .hero-adhesive-tape .hero-connector .connector-line-3 {
+        width: 18vw;
+    }
+
+    .hero .hero-object:has(> .hero-object-radio:checked)::after {
+        display: none;
+    }
+
+    /* B-MOBILE-05 | 설명 박스 — 모바일 크기와 위치 */
+    .hero .hero-object .hero-info {
+        display: none;
+        width: 30vw;
+        min-height: 20.5vw;
+        padding: calc(0.8vw + 1px);
+        z-index: 40;
+        left: 100%;
+        right: auto;
+        top: -7vw;
+    }
+
+    .hero .hero-object .hero-info h3 {
+        font-size: 2.7vw;
+        font-weight: 400;
+        padding: 1.15vw 1.5vw;
+        white-space: nowrap;
+    }
+
+    .hero .hero-object .hero-info p {
+        margin-top: 3.5vw;
+        padding: 0 .5vw 2vw;
+        font-size: 2.05vw;
+        line-height: 1.35;
+    }
+
+    .hero .hero-sugar-cube .hero-info {
+        left: 89%;
+        top: -14vw;
+    }
+
+    .hero .hero-leaf .hero-info {
+        left: 70%;
+        top: 75%;
+    }
+
+    .hero .hero-tissue .hero-info {
+        left: 55%;
+        top: -4vw;
+    }
+
+    .hero .hero-clothespin .hero-info,
+    .hero .hero-adhesive-tape .hero-info {
+        left: auto;
+        right: 85%;
+        top: -7vw;
+    }
+
+    .hero .hero-sewing-pin .hero-info {
+        left: auto;
+        right: 80%;
+        top: -2vw;
+    }
+
+    /* B-MOBILE-TOUCH | 모바일 선택 상태 표시 (공통 라디오 컨트롤은 B-BASE-06) */
+    .hero .hero-object:not(:has(> .hero-object-radio:checked)) .hero-info {
+        display: none;
+    }
+
+    .hero .hero-object:has(> .hero-object-radio:checked) {
+        z-index: 45;
+    }
+
+    .hero .hero-object:has(> .hero-object-radio:checked) .hero-info {
+        display: block;
+        animation: infoAppear 0.25s ease;
+    }
+
+    .hero .hero-object:has(> .hero-object-radio:checked) .hero-connector {
+        display: none;
+    }
+
+    .hero .hero-object {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .hero .hero-object:focus-visible {
+        outline: 1px solid #ed7813;
+    }
+
+    /* B-MOBILE-06 | 하단 소개와 버튼 */
+    .hero .main-description {
+        top: 70.7%;
+        bottom: auto;
+        left: 5%;
+        right: 5%;
+        width: auto;
+        text-align: center;
+    }
+
+    .hero .main-description h3 {
+        margin-bottom: 2.5vw;
+        font-size: 2.65vw;
+        font-weight: 400;
+    }
+
+    .hero .main-description p {
+        font-size: 2.55vw;
+        line-height: 1.38;
+        font-weight: 100;
+        word-break: keep-all;
+    }
+
+    .hero .main-description p br:last-of-type {
+        display: none;
+    }
+
+    .hero .main-buttons {
+        left: 5.3%;
+        right: 5.3%;
+        bottom: 5.7%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4vw;
+    }
+
+    .hero .main-buttons .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        padding: 2vw 1.2vw;
+        font-size: 3.75vw;
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+        background: #ffffff26;
+        border: 1px solid #eee;
+    }
+
+    .hero .main-buttons .button:hover {
+        background: #ed781355;
+    }
+}
+
+
+/* ============================================================
+   [C] 작은 사람들의 세계 / LIFE BENEATH THE FLOOR
+============================================================ */
+
+.world-section {
+    width: 100%;
+    background-color: #eeedeb;
+    color: #20211f;
+    padding: 120px 0 115px;
+}
+
+.world-container {
+    width: 87%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+
+/* C-BASE-01 | 상단 소개 영역 */
+
+.world-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.world-heading {
+    width: 46%;
+    flex-shrink: 0;
+}
+
+.world-heading h2 {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.world-heading p {
+    font-size: 27px;
+    margin-top: 20px;
+}
+
+.world-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.world-text h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.world-text p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #444444;
+    word-break: keep-all;
+}
+
+
+/* C-BASE-02 | 아코디언 카드 전체 영역 */
+
+/* 기본은 가로형 */
+
+.floor-accordion {
+    width: 100%;
+    max-width: none;
+    height: 430px;
+
+    margin: 200px auto 0;
+
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+
+/* 개별 카드 */
+
+.floor-item {
+    position: relative;
+
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+
+    background-color: #20211f;
+    color: #eeeeee;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition: flex-grow 0.4s ease;
+}
+
+
+/* 선택된 카드만 넓게 */
+
+.floor-item:has(.floor-check:checked) {
+    flex-grow: 5.2;
+}
+
+
+/* 카드 오른쪽 아래 사선 */
+
+.floor-item::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    border-left: 30px solid transparent;
+    border-bottom: 30px solid #eeedeb;
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+
+/* 라디오 버튼 숨기기 */
+
+.floor-check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+
+/* C-BASE-03 | 카드 제목 */
+
+.floor-header {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    padding: 30px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    cursor: pointer;
+    z-index: 2;
+}
+
+
+/* 펼쳐진 카드의 왼쪽 영역 */
+
+.floor-check:checked+.floor-header {
+    width: 43%;
+}
+
+
+/* 번호 */
+
+.floor-number {
+    font-size: 18px;
+    font-weight: 300;
+    flex-shrink: 0;
+}
+
+
+/* 제목 */
+
+.floor-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin-top: 50px;
+}
+
+.floor-heading strong {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.floor-heading>span {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+
+/* PC에서는 + / - 아이콘 숨기기 */
+
+.floor-toggle {
+    display: none;
+}
+
+
+/* C-BASE-04 | 펼쳐지는 콘텐츠 */
+
+/* 기본 상태 숨김 */
+
+.floor-content {
+    display: none;
+}
+
+
+/* 선택된 카드의 콘텐츠만 표시 */
+
+.floor-check:checked~.floor-content {
+    display: block;
+}
+
+
+/* C-BASE-05 | 카드 이미지 */
+
+/* 오른쪽에 이미지 배치 */
+
+.floor-photo {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 57%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.floor-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* C-BASE-06 | 카드 하단 설명 */
+
+/* 펼쳐진 카드 왼쪽 하단 */
+
+.floor-description {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 43%;
+
+    padding: 25px 22px 35px;
+}
+
+.floor-description p {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.6;
+
+    color: #dddddd;
+    word-break: keep-all;
+}
+
+
+/* C-BASE-07 | PC 호버 효과 */
+
+.floor-item:hover {
+    background-color: #292a27;
+}
+
+.floor-check:focus-visible+.floor-header {
+    outline: 2px solid #ed7813;
+    outline-offset: -3px;
+}
+
+
+/* ------------------------------------------------------------
+   C-TABLET-1100 | 작은 PC (1100px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+    .world-section {
+        padding: 90px 0;
+    }
+
+    .world-intro {
+        gap: 25px;
+    }
+
+    .world-heading {
+        width: 40%;
+    }
+
+    .world-heading h2 {
+        font-size: 34px;
+    }
+
+    .world-heading p {
+        font-size: 21px;
+    }
+
+    .world-text h3 {
+        font-size: 16px;
+    }
+
+    .world-text p {
+        font-size: 14px;
+    }
+
+    .floor-accordion {
+        height: 370px;
+        margin-top: 130px;
+        gap: 10px;
+    }
+
+    .floor-header {
+        padding: 22px 15px;
+    }
+
+    .floor-heading {
+        margin-top: 35px;
+    }
+
+    .floor-heading strong {
+        font-size: 17px;
+    }
+
+    .floor-heading>span {
+        font-size: 15px;
+    }
+
+    .floor-description {
+        padding: 20px 15px;
+    }
+
+    .floor-description p {
+        font-size: 13px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   C-MOBILE-900 | 세로형 아코디언 (900px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    /* 상단 소개 세로 정렬 */
+
+    .world-container {
+        width: 90%;
+    }
+
+    .world-intro {
+        display: block;
+    }
+
+    .world-heading {
+        width: 100%;
+        margin-bottom: 35px;
+    }
+
+    .world-heading h2 {
+        font-size: 30px;
+    }
+
+    .world-heading p {
+        font-size: 18px;
+    }
+
+    .world-text {
+        margin-bottom: 25px;
+    }
+
+    .world-text h3 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .world-text p {
+        font-size: 14px;
+    }
+
+
+    /* 카드 전체 세로 배치 */
+
+    .floor-accordion {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+
+        margin: 65px auto 0;
+        gap: 15px;
+    }
+
+
+    /* 카드 크기 */
+
+    .floor-item {
+        flex: none;
+        width: 100%;
+        height: auto;
+        min-height: 100px;
+    }
+
+    .floor-item:has(.floor-check:checked) {
+        flex: none;
+    }
+
+
+    /* 제목 영역 가로 정렬 */
+
+    .floor-header {
+        width: 100%;
+        height: auto;
+        min-height: 100px;
+
+        padding: 22px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .floor-check:checked+.floor-header {
+        width: 100%;
+    }
+
+
+    /* 번호 */
+
+    .floor-number {
+        font-size: 17px;
+    }
+
+
+    /* 제목 */
+
+    .floor-heading {
+        flex: 1;
+        margin-top: 0;
+        gap: 3px;
+    }
+
+    .floor-heading strong {
+        font-size: 21px;
+    }
+
+    .floor-heading>span {
+        font-size: 16px;
+    }
+
+
+    /* + / - 아이콘 표시 */
+
+    .floor-toggle {
+        display: block;
+        position: relative;
+
+        width: 36px;
+        height: 36px;
+
+        border: 2px solid #eeeeee;
+        border-radius: 50%;
+
+        flex-shrink: 0;
+    }
+
+    .floor-toggle::before {
+        content: "";
+        position: absolute;
+
+        width: 17px;
+        height: 2px;
+
+        background-color: #eeeeee;
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .floor-toggle::after {
+        content: "";
+        position: absolute;
+
+        width: 2px;
+        height: 17px;
+
+        background-color: #eeeeee;
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* 열려 있는 카드는 - */
+
+    .floor-check:checked+.floor-header .floor-toggle::after {
+        display: none;
+    }
+
+
+    /* 콘텐츠는 헤더 아래로 */
+
+    .floor-content {
+        display: none;
+        position: static;
+    }
+
+    .floor-check:checked~.floor-content {
+        display: block;
+    }
+
+
+    /* 이미지 전체 너비 */
+
+    .floor-photo {
+        position: static;
+
+        width: 100%;
+        height: auto;
+    }
+
+    .floor-photo img {
+        width: 100%;
+        height: auto;
+
+        aspect-ratio: 700 / 450;
+        object-fit: cover;
+    }
+
+
+    /* 이미지 아래 설명 */
+
+    .floor-description {
+        position: static;
+
+        width: 100%;
+        padding: 35px 25px 55px;
+    }
+
+    .floor-description p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+
+    /* 사선 크기 */
+
+    .floor-item::after {
+        border-left-width: 40px;
+        border-bottom-width: 40px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   C-MOBILE-500 | 작은 화면 (500px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 500px) {
+
+    .world-section {
+        padding: 70px 0;
+    }
+
+    .world-heading h2 {
+        font-size: 27px;
+    }
+
+    .world-heading p {
+        font-size: 16px;
+    }
+
+    .floor-accordion {
+        margin-top: 50px;
+        gap: 15px;
+    }
+
+    .floor-header {
+        min-height: 90px;
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .floor-number {
+        font-size: 16px;
+    }
+
+    .floor-heading strong {
+        font-size: 18px;
+    }
+
+    .floor-heading>span {
+        font-size: 14px;
+    }
+
+    .floor-toggle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .floor-description {
+        padding: 28px 20px 45px;
+    }
+
+    .floor-description p {
+        font-size: 14px;
+    }
+
+    .floor-item::after {
+        border-left-width: 35px;
+        border-bottom-width: 35px;
+    }
+}
+
+/* C-MOBILE-ANIMATION | 모바일 아코디언 애니메이션 (900px 이하) */
+
+@media (max-width: 900px) {
+
+    /* 콘텐츠를 항상 렌더링하고 높이만 변경 */
+    .floor-content {
+        display: block;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        transition:
+            max-height 0.6s ease,
+            opacity 0.35s ease;
+    }
+
+    /* 카드를 펼쳤을 때 */
+    .floor-check:checked~.floor-content {
+        display: block;
+        max-height: 900px;
+        opacity: 1;
+    }
+
+    /* 이미지가 아래에서 올라오는 효과 */
+    .floor-photo img {
+        transform: translateY(20px) scale(1.03);
+        opacity: 0;
+
+        transition:
+            transform 0.6s ease,
+            opacity 0.5s ease;
+    }
+
+    .floor-check:checked~.floor-content .floor-photo img {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    /* 설명이 조금 늦게 등장 */
+    .floor-description {
+        transform: translateY(15px);
+        opacity: 0;
+
+        transition:
+            transform 0.5s ease,
+            opacity 0.5s ease;
+    }
+
+    .floor-check:checked~.floor-content .floor-description {
+        transform: translateY(0);
+        opacity: 1;
+        transition-delay: 0.15s;
+    }
+
+    /* + / - 아이콘 회전 */
+    .floor-toggle {
+        transition: transform 0.4s ease;
+    }
+
+    .floor-check:checked+.floor-header .floor-toggle {
+        transform: rotate(180deg);
+    }
+
+}
+
+/* ------------------------------------------------------------
+   C-MOBILE-700 | 모바일 소개 및 레이아웃 (700px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    /* 섹션 전체 */
+    .world-section {
+        padding: 45px 0 80px;
+    }
+
+    .world-container {
+        width: calc(100% - 40px);
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+
+    /* 상단 소개 전체 세로 배치 */
+    .world-intro {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+
+    /* 영문 제목과 한글 부제 좌우 배치 */
+    .world-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        width: 100%;
+        margin-bottom: 100px;
+        gap: 20px;
+    }
+
+
+    /* 영문 제목 */
+    .world-heading h2 {
+        width: 52%;
+        max-width: 180px;
+
+        font-size: 34px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -1px;
+
+        white-space: normal;
+        word-break: normal;
+    }
+
+
+    /* 오른쪽 한글 부제 */
+    .world-heading p {
+        width: 39%;
+        max-width: 145px;
+
+        margin-top: 40px;
+
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.5;
+        word-break: keep-all;
+    }
+
+
+    /* 설명 영역 공통 */
+    .world-text {
+        width: 100%;
+        margin: 0;
+    }
+
+
+    /* 설명 소제목 */
+    .world-text h3 {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.5;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* 설명 본문 */
+    .world-text p {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.75;
+
+        color: #444444;
+        word-break: keep-all;
+    }
+
+
+    /* 첫 번째와 두 번째 설명 사이 간격 */
+    .world-text+.world-text {
+        margin-top: 40px;
+    }
+
+
+    /* 설명 아래 카드와의 간격 */
+    .floor-accordion {
+        margin-top: 70px;
+    }
+
+}
+
+/* ============================================================
+   [D] 두 가지 시선 / ONE OBJECT, TWO PERSPECTIVES
+============================================================ */
+
+.perspective-section {
+    width: 100%;
+    padding: 120px 0 130px;
+
+    background-color: #eeedeb;
+    color: #20211f;
+}
+
+.perspective-inner {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+
+/* D-BASE-01 | 메인 제목 */
+
+.perspective-title {
+    font-size: clamp(60px, 8.2vw, 125px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -3px;
+
+    color: #408f6c;
+}
+
+
+/* D-BASE-02 | 전체 레이아웃 */
+
+.perspective-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    margin-top: 70px;
+}
+
+
+/* 왼쪽 영역 */
+
+.perspective-left {
+    width: 36%;
+    flex-shrink: 0;
+}
+
+.perspective-left-image {
+    width: calc(100% + 5vw);
+    margin-left: -5vw;
+    overflow: hidden;
+}
+
+.perspective-left-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+}
+
+.perspective-caption {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 300;
+    color: #444444;
+}
+
+
+/* D-BASE-03 | 오른쪽 소개 영역 */
+
+.perspective-right {
+    flex: 1;
+    min-width: 0;
+    max-width: 590px;
+}
+
+.perspective-intro {
+    min-height: 270px;
+    padding-left: 170px;
+}
+
+.perspective-intro h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.perspective-intro p {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #444444;
+    word-break: keep-all;
+}
+
+
+/* D-BASE-04 | 시점 선택 라디오 버튼 */
+
+/* 실제 라디오 버튼 숨기기 */
+
+.perspective-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+
+/* D-BASE-05 | 시점 선택 버튼 */
+
+.perspective-tabs {
+    display: flex;
+    gap: 16px;
+
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* 기본 버튼 */
+
+.perspective-tab {
+    flex: 1;
+    height: 46px;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #777777;
+    border-radius: 50px;
+
+    background-color: transparent;
+    color: #6a6a6a;
+
+    font-size: 16px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* D-BASE-06 | 호버 및 클릭 */
+
+/* 마우스 호버 */
+
+.perspective-tab:hover {
+    background-color: #20211f;
+    color: #408f6c;
+    border-color: #408f6c;
+}
+
+
+/* Default 클릭 */
+
+#view-default:checked~.perspective-tabs label[for="view-default"] {
+    background-color: #20211f;
+    color: #408f6c;
+    border-color: #408f6c;
+}
+
+
+/* Arrietty 클릭 */
+
+#view-arrietty:checked~.perspective-tabs label[for="view-arrietty"] {
+    background-color: #20211f;
+    color: #408f6c;
+    border-color: #408f6c;
+}
+
+
+/* Human 클릭 */
+
+#view-human:checked~.perspective-tabs label[for="view-human"] {
+    background-color: #20211f;
+    color: #408f6c;
+    border-color: #408f6c;
+}
+
+
+/* D-BASE-07 | 이미지 카드 */
+
+.perspective-preview-card {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 590 / 320;
+    padding: 25px;
+
+    background-color: #ffffff;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 이미지 공통 */
+
+.perspective-preview-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* 처음에는 기본 이미지만 표시 */
+
+.preview-default {
+    display: block;
+}
+
+.preview-arrietty,
+.preview-human {
+    display: none;
+}
+
+
+/* D-BASE-08 | 시점별 이미지 전환 */
+
+/* Arrietty 클릭 시 기본 이미지 숨기기 */
+
+#view-arrietty:checked~.perspective-preview-card .preview-default {
+    display: none;
+}
+
+/* Arrietty 이미지 나타내기 */
+
+#view-arrietty:checked~.perspective-preview-card .preview-arrietty {
+    display: block;
+}
+
+
+/* Human 클릭 시 기본 이미지 숨기기 */
+
+#view-human:checked~.perspective-preview-card .preview-default {
+    display: none;
+}
+
+/* Human 이미지 나타내기 */
+
+#view-human:checked~.perspective-preview-card .preview-human {
+    display: block;
+}
+
+
+/* 이미지 카드 오른쪽 아래 사선 */
+
+.perspective-preview-card::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    border-left: 45px solid transparent;
+    border-bottom: 45px solid #eeedeb;
+}
+
+
+/* D-BASE-09 | 하단 정보 */
+
+.perspective-meta {
+    display: flex;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-top: 16px;
+}
+
+.perspective-meta span {
+    font-size: 16px;
+    font-weight: 300;
+    color: #444444;
+}
+
+
+/* ------------------------------------------------------------
+   D-TABLET-1200 | 작은 PC (1200px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1200px) {
+
+    .perspective-title {
+        font-size: 80px;
+    }
+
+    .perspective-layout {
+        gap: 40px;
+        margin-top: 55px;
+    }
+
+    .perspective-intro {
+        min-height: 210px;
+        padding-left: 70px;
+    }
+
+    .perspective-tab {
+        font-size: 14px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   D-TABLET-900 | 중간 화면 (701~900px)
+------------------------------------------------------------ */
+
+@media (min-width: 701px) and (max-width: 900px) {
+
+    .perspective-section {
+        padding: 75px 0 90px;
+    }
+
+    .perspective-inner {
+        width: calc(100% - 40px);
+    }
+
+    .perspective-title {
+        font-size: clamp(38px, 8vw, 68px);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+    }
+
+    .perspective-layout {
+        flex-direction: column;
+        gap: 35px;
+        margin-top: 45px;
+    }
+
+    .perspective-left,
+    .perspective-right {
+        width: 100%;
+        max-width: none;
+    }
+
+    .perspective-left-image {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .perspective-left-image img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .perspective-intro {
+        min-height: 0;
+        padding-left: 0;
+        margin-bottom: 35px;
+    }
+
+    .perspective-intro h3 {
+        font-size: 17px;
+    }
+
+    .perspective-intro p {
+        font-size: 14px;
+    }
+
+    .perspective-tabs {
+        gap: 10px;
+    }
+
+    .perspective-tab {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .perspective-preview-card {
+        padding: 20px;
+    }
+
+    .perspective-meta span {
+        font-size: 13px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   D-MOBILE-700 | 모바일 배치 (700px 이하)
+   제목 → 소개 → 사진/세로 캡션 → 시점 선택 → 결과
+------------------------------------------------------------ */
+@media (max-width: 700px) {
+    .perspective-section {
+        width: 100%;
+        padding: 40px 0 60px;
+        background-color: #eeedeb;
+        color: #20211f;
+    }
+
+    .perspective-inner {
+        width: 90%;
+        max-width: none;
+        margin: 0 auto;
+    }
+
+    .perspective-title {
+        font-size: 12vw;
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+        color: #408f6c;
+        white-space: nowrap;
+    }
+
+    .perspective-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 13vw;
+    }
+
+    /* 자식 요소의 배치 순서를 변경하되 라디오 버튼과 형제 요소 관계는 유지 */
+    .perspective-right {
+        display: contents;
+    }
+
+    .perspective-intro {
+        order: 1;
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+        margin: 0 0 7.5vw;
+    }
+
+    .perspective-intro h3 {
+        font-size: 3.2vw;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 2vw;
+    }
+
+    .perspective-intro p {
+        width: 85%;
+        font-size: 3.1vw;
+        font-weight: 400;
+        line-height: 1.8;
+        color: #20211f;
+        word-break: keep-all;
+    }
+
+    .perspective-left {
+        order: 2;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .perspective-left-image {
+        width: 79.5%;
+        flex-shrink: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .perspective-left-image img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 6;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .perspective-caption {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        width: 10%;
+        height: 36vw;
+        margin: 0;
+        display: block;
+        font-size: 3vw;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: -0.02em;
+        text-align: center;
+        color: #20211f;
+    }
+
+    .perspective-tabs {
+        order: 3;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 10px;
+        margin-top: 12vw;
+        margin-bottom: 20px;
+    }
+
+    .perspective-tab {
+        flex: 1;
+        height: 40px;
+        font-size: 14px;
+        border-radius: 50px;
+    }
+
+    .perspective-preview-card {
+        order: 4;
+        width: 100%;
+        aspect-ratio: 590 / 320;
+        padding: 15px;
+    }
+
+    .perspective-preview-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .perspective-preview-card::after {
+        border-left-width: 25px;
+        border-bottom-width: 25px;
+    }
+
+    .perspective-meta {
+        order: 5;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .perspective-meta span {
+        font-size: 12px;
+    }
+}
+
+
+/* ============================================================
+   [E] 오브젝트 전시 / THE BORROWED OBJECT COLLECTION
+============================================================ */
+
+.archive-section {
+    position: relative;
+    width: 100%;
+    padding: 80px 0 70px;
+
+    background-color: #20211f;
+    color: #eeeeee;
+}
+
+.archive-inner {
+    position: relative;
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+
+/* E-BASE-01 | 제목 */
+
+.archive-title {
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.archive-side-text {
+    position: absolute;
+    left: -3%;
+    top: 650px;
+
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+
+/* E-BASE-02 | 오브젝트 전시 영역 */
+
+.archive-gallery {
+    position: relative;
+
+    width: 100%;
+    max-width: 1160px;
+    height: 1150px;
+
+    margin: 130px auto 0;
+}
+
+/* 오브제 공통 */
+
+.archive-item {
+    position: absolute;
+    z-index: 1;
+}
+
+/* 오브제 위에 마우스를 올리면
+   다른 오브제보다 앞에 표시 */
+
+.archive-item:hover,
+.archive-item:focus-within {
+    z-index: 50;
+}
+
+/* 체크박스 숨기기 */
+
+.archive-check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* 클릭 영역 */
+
+.archive-target {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    cursor: pointer;
+}
+
+/* 오브제 PNG 이미지 */
+
+.archive-object-img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    transition:
+        filter 0.35s ease;
+}
+
+/* 호버 시 오브제 살짝 밝게 */
+
+.archive-item:hover .archive-object-img {
+    filter: brightness(1.12);
+}
+
+
+/* E-BASE-03 | 오브젝트별 위치 — PC */
+
+/* E-OBJECT-KETTLE | 주전자 */
+
+.archive-kettle {
+    left: 3%;
+    top: 2%;
+    width: 29%;
+}
+
+/* E-OBJECT-LEAF | 나뭇잎 */
+
+.archive-leaf {
+    left: 34%;
+    top: 5%;
+    width: 40%;
+}
+
+/* E-OBJECT-CLOTHESPIN | 빨래집게 */
+
+.archive-clip {
+    left: 69%;
+    top: 13%;
+    width: 29%;
+}
+
+/* E-OBJECT-SUGAR | 각설탕 */
+
+.archive-sugar {
+    left: 8%;
+    top: 30%;
+    width: 21%;
+}
+
+/* E-OBJECT-PEN | 만년필 촉 */
+
+.archive-pen {
+    left: 31%;
+    top: 24%;
+    width: 15%;
+}
+
+/* E-OBJECT-BIT | 드라이버 비트 */
+
+.archive-bit {
+    left: 49%;
+    top: 41%;
+    width: 12%;
+}
+
+/* E-OBJECT-THREAD | 실타래 */
+
+.archive-thread {
+    left: 62%;
+    top: 44%;
+    width: 33%;
+}
+
+/* E-OBJECT-NAIL | 못 */
+
+.archive-nail {
+    left: 10%;
+    top: 66%;
+    width: 28%;
+}
+
+/* E-OBJECT-PIN | 핀 */
+
+.archive-pin {
+    left: 11%;
+    top: 78%;
+    width: 36%;
+}
+
+
+/* E-BASE-04 | 호버 시 영화 장면 표시 */
+
+/* 영화 장면 기본 상태 */
+
+.archive-scene {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: clamp(210px, 25vw, 350px);
+    aspect-ratio: 16 / 9;
+
+    background: #111111;
+    border: 3px solid #eeeeee;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate(-50%, -44%) scale(0.9);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.45s ease,
+        visibility 0.35s;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 영화 장면 이미지 */
+
+.archive-scene img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* 호버하거나 클릭했을 때 */
+
+.archive-item:hover .archive-scene,
+.archive-check:checked+.archive-target .archive-scene,
+.archive-item:focus-within .archive-scene {
+
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%) scale(1);
+}
+
+/* 키보드 포커스 */
+
+.archive-check:focus-visible+.archive-target {
+    outline: 2px solid #eeeeee;
+    outline-offset: 6px;
+}
+
+
+/* E-BASE-05 | 스크롤 등장 애니메이션 */
+
+/* 아래에서 위로 나타나는 움직임 */
+
+@keyframes archive-rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(75px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CSS 스크롤 연동 애니메이션 */
+
+@supports (animation-timeline: view()) {
+
+    .archive-item {
+        animation: archive-rise 1ms linear both;
+
+        animation-timeline: view(block);
+
+        animation-range:
+            entry 0% cover 30%;
+    }
+
+    /* 같은 높이의 이미지도 약간씩
+       다른 시점에 등장하도록 설정 */
+
+    .archive-item:nth-child(3n + 2) {
+        animation-range:
+            entry 10% cover 38%;
+    }
+
+    .archive-item:nth-child(3n) {
+        animation-range:
+            entry 20% cover 45%;
+    }
+}
+
+
+/* E-BASE-06 | 하단 설명 */
+
+.archive-description {
+    max-width: 900px;
+    margin: 100px auto 0;
+
+    text-align: center;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+
+    word-break: keep-all;
+}
+
+
+/* ------------------------------------------------------------
+   E-TABLET-900 | 태블릿 (900px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .archive-section {
+        padding: 70px 0;
+    }
+
+    .archive-inner {
+        width: calc(100% - 40px);
+    }
+
+    .archive-title {
+        font-size: 29px;
+    }
+
+    .archive-gallery {
+        height: 900px;
+        margin-top: 95px;
+    }
+
+    .archive-side-text {
+        display: none;
+    }
+
+    .archive-description {
+        margin-top: 70px;
+        font-size: 15px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   E-MOBILE-700 | 모바일 오브젝트 전시 (700px 이하)
+   9개 오브젝트 자유 배치 + 전시 영역 중앙 영화 장면
+------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    /* E-MOBILE-LAYOUT | 전체 레이아웃 */
+    .archive-section {
+        padding: 3.5vw 0 7vw;
+    }
+
+    .archive-inner {
+        width: 90%;
+    }
+
+    .archive-title {
+        font-size: clamp(14px, 3.6vw, 24px);
+        line-height: 1.4;
+    }
+
+    .archive-side-text {
+        display: block;
+        left: -2.8%;
+        top: 46%;
+        font-size: clamp(6px, 1.5vw, 10px);
+        letter-spacing: 0;
+    }
+
+    .archive-gallery {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 350 / 330;
+        isolation: isolate;
+        margin: 17vw auto 0;
+    }
+
+    /* E-MOBILE-OBJECTS | 오브젝트 자유 배치 */
+    /* 이미지 자체만 배치하고, 장면의 위치 기준은 gallery로 통일 */
+    .archive-item {
+        position: static;
+        width: auto;
+        z-index: auto;
+        animation: none;
+        transform: none;
+        opacity: 1;
+    }
+
+    .archive-target {
+        display: contents;
+        position: static;
+    }
+
+    .archive-item .archive-object-img {
+        position: absolute;
+        left: var(--object-x);
+        top: var(--object-y);
+        width: var(--object-width);
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    .archive-kettle {
+        --object-x: 3%;
+        --object-y: 0%;
+        --object-width: 29%;
+    }
+
+    .archive-leaf {
+        --object-x: 34%;
+        --object-y: 3%;
+        --object-width: 46%;
+    }
+
+    .archive-clip {
+        --object-x: 69%;
+        --object-y: 12%;
+        --object-width: 30%;
+    }
+
+    .archive-sugar {
+        --object-x: 8.5%;
+        --object-y: 34%;
+        --object-width: 19%;
+    }
+
+    .archive-pen {
+        --object-x: 31.5%;
+        --object-y: 24%;
+        --object-width: 14%;
+    }
+
+    .archive-bit {
+        --object-x: 51%;
+        --object-y: 37%;
+        --object-width: 10%;
+    }
+
+    .archive-thread {
+        --object-x: 56%;
+        --object-y: 51%;
+        --object-width: 37%;
+    }
+
+    .archive-nail {
+        --object-x: 10%;
+        --object-y: 69%;
+        --object-width: 28%;
+    }
+
+    .archive-pin {
+        --object-x: 10%;
+        --object-y: 82%;
+        --object-width: 40%;
+    }
+
+    /* E-MOBILE-POPUP | 전시 영역 내부에만 겹쳐서 표시 */
+    .archive-item .archive-scene,
+    .archive-item:hover .archive-scene,
+    .archive-item:focus-within .archive-scene {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: rgba(32, 33, 31, 0.48);
+        box-shadow: none;
+        transform: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, visibility 0.25s;
+        z-index: 100;
+    }
+
+    .archive-item:hover .archive-object-img {
+        filter: none;
+    }
+
+    .archive-check:focus-visible+.archive-target .archive-object-img {
+        outline: 2px solid #eeeeee;
+        outline-offset: 3px;
+    }
+
+    /* E-MOBILE-POPUP-IMAGE | 전시 영역 가운데 영화 장면 */
+    .archive-scene img {
+        display: block;
+        width: 86%;
+        height: auto;
+        max-height: 85%;
+        object-fit: contain;
+        border: 1px solid #eeeeee;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* E-MOBILE-TOUCH | 터치했을 때만 열기 */
+    .archive-item>.archive-check:checked+.archive-target .archive-scene {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    /* E-MOBILE-CLOSE | 장면 또는 전시 배경을 다시 누르면 닫힘 */
+    .archive-scene::after {
+        content: '×';
+        position: absolute;
+        top: 2%;
+        right: 2%;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        color: #eeeeee;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    /* E-MOBILE-DESCRIPTION | 하단 설명 */
+    .archive-description {
+        width: 86%;
+        margin: 20vw auto 0;
+        font-size: clamp(12px, 3vw, 18px);
+        line-height: 1.8;
+        text-align: center;
+        word-break: keep-all;
+    }
+}
+
+/* E-ACCESSIBILITY | 모션 감소 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .archive-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .archive-scene,
+    .archive-object-img {
+        transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   [F] 물건의 재해석 / REINTERPRETATION PROCESS
+============================================================ */
+
+/* F-BASE-01 | 섹션 전체 */
+
+.reinterpret-section {
+    width: 100%;
+    padding: 90px 0 110px;
+
+    background-color: #eeedeb;
+    color: #20211f;
+
+    overflow: hidden;
+}
+
+.reinterpret-inner {
+    position: relative;
+
+    width: 95%;
+    max-width: 1380px;
+    margin: 0 auto;
+}
+
+
+/* F-BASE-02 | 키워드 선택 라디오 버튼 */
+
+.re-object-radio,
+.re-card-radio {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+
+/* F-BASE-03 | 상단 키워드 메뉴 */
+
+.re-object-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.re-nav-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 0 45px;
+}
+
+.re-nav-row label {
+    font-size: clamp(28px, 4.2vw, 64px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -2px;
+
+    color: #cccccc;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+/* 호버 */
+
+.re-nav-row label:hover {
+    color: #888888;
+}
+
+/* 선택한 물건 이름 */
+
+#re-kettle:checked~.re-object-nav label[for="re-kettle"],
+#re-leaf:checked~.re-object-nav label[for="re-leaf"],
+#re-clothespin:checked~.re-object-nav label[for="re-clothespin"],
+#re-sugar:checked~.re-object-nav label[for="re-sugar"],
+#re-nail:checked~.re-object-nav label[for="re-nail"],
+#re-screwdriver:checked~.re-object-nav label[for="re-screwdriver"],
+#re-pin:checked~.re-object-nav label[for="re-pin"],
+#re-thread:checked~.re-object-nav label[for="re-thread"],
+#re-pen:checked~.re-object-nav label[for="re-pen"] {
+    color: #20211f;
+}
+
+/* 오른쪽 세로 글씨 */
+
+.re-side-text {
+    position: absolute;
+    right: -1%;
+    top: 10px;
+
+    writing-mode: vertical-rl;
+
+    font-size: 18px;
+    font-weight: 400;
+}
+
+
+/* F-BASE-04 | 키워드별 카드 패널 */
+
+.re-panels {
+    width: 100%;
+    margin-top: 90px;
+}
+
+/* 모든 패널 기본 숨김 */
+
+.re-panel {
+    display: none;
+}
+
+/* 선택한 물건의 카드만 표시 */
+
+#re-kettle:checked~.re-panels .panel-kettle,
+#re-leaf:checked~.re-panels .panel-leaf,
+#re-clothespin:checked~.re-panels .panel-clothespin,
+#re-sugar:checked~.re-panels .panel-sugar,
+#re-nail:checked~.re-panels .panel-nail,
+#re-screwdriver:checked~.re-panels .panel-screwdriver,
+#re-pin:checked~.re-panels .panel-pin,
+#re-thread:checked~.re-panels .panel-thread,
+#re-pen:checked~.re-panels .panel-pen {
+    display: block;
+
+    animation: re-panel-appear 0.4s ease both;
+}
+
+/* 패널 등장 모션 */
+
+@keyframes re-panel-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* F-BASE-05 | PC 카드 레이아웃 */
+
+.re-card-row {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    width: 100%;
+    height: 530px;
+    gap: 25px;
+}
+
+/* 기본 카드 */
+
+.re-card {
+    position: relative;
+
+    display: block;
+
+    flex: 1 1 0;
+    min-width: 0;
+
+    height: 435px;
+
+    background-color: #555555;
+    color: #ffffff;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    /* 오른쪽 아래 사선 */
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 32px),
+            calc(100% - 32px) 100%,
+            0 100%);
+
+    transition:
+        flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 선택된 카드 확대 */
+
+.re-card:has(.re-card-radio:checked) {
+    flex-grow: 1.25;
+    height: 525px;
+}
+
+
+/* F-BASE-06 | 카드 이미지 */
+
+.re-card-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+/* 호버 시 이미지 살짝 확대 */
+
+.re-card:hover .re-card-image {
+    transform: scale(1.04);
+}
+
+/* 이미지 위 어두운 그라디언트 */
+
+.re-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.25) 0%,
+            rgba(0, 0, 0, 0.02) 40%,
+            rgba(0, 0, 0, 0.08) 55%,
+            rgba(0, 0, 0, 0.55) 100%);
+
+    pointer-events: none;
+}
+
+
+/* F-BASE-07 | 카드 제목 및 설명 */
+
+/* 상단 텍스트 */
+
+.re-card-head {
+    position: absolute;
+
+    top: 22px;
+    left: 22px;
+
+    z-index: 2;
+
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* 하단 텍스트 */
+
+.re-card-foot {
+    position: absolute;
+
+    left: 22px;
+    right: 22px;
+    bottom: 35px;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.re-card-foot strong {
+    font-size: clamp(19px, 2vw, 27px);
+    font-weight: 400;
+}
+
+.re-card-foot small {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    word-break: keep-all;
+}
+
+
+/* F-BASE-08 | PC 페이지 표시 */
+
+.re-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    margin-top: 38px;
+}
+
+/* 기본 페이지 점 */
+
+.re-page-dot {
+    display: block;
+
+    width: 9px;
+    height: 9px;
+
+    background-color: #cccccc;
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition:
+        width 0.4s ease,
+        background-color 0.3s ease;
+}
+
+.re-page-dot:hover {
+    background-color: #999999;
+}
+
+/* 1번 선택 */
+
+.re-panel:has(.re-card:nth-child(1) .re-card-radio:checked) .re-page-dot:nth-child(1) {
+    width: 53px;
+    background-color: #999999;
+}
+
+/* 2번 선택 */
+
+.re-panel:has(.re-card:nth-child(2) .re-card-radio:checked) .re-page-dot:nth-child(2) {
+    width: 53px;
+    background-color: #999999;
+}
+
+/* 3번 선택 */
+
+.re-panel:has(.re-card:nth-child(3) .re-card-radio:checked) .re-page-dot:nth-child(3) {
+    width: 53px;
+    background-color: #999999;
+}
+
+/* 4번 선택 */
+
+.re-panel:has(.re-card:nth-child(4) .re-card-radio:checked) .re-page-dot:nth-child(4) {
+    width: 53px;
+    background-color: #999999;
+}
+
+
+/* F-BASE-09 | 모바일 화살표 — PC에서 숨김 */
+
+.re-mobile-arrows {
+    display: none;
+}
+
+
+/* ------------------------------------------------------------
+   F-TABLET-1100 | 태블릿 (1100px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+    .reinterpret-section {
+        padding: 75px 0 90px;
+    }
+
+    .re-nav-row {
+        gap: 0 25px;
+    }
+
+    .re-nav-row label {
+        font-size: clamp(25px, 4.4vw, 45px);
+    }
+
+    .re-card-row {
+        gap: 15px;
+        height: 480px;
+    }
+
+    .re-card {
+        height: 390px;
+    }
+
+    .re-card:has(.re-card-radio:checked) {
+        height: 475px;
+    }
+
+    .re-card-head {
+        top: 17px;
+        left: 17px;
+        font-size: 15px;
+    }
+
+    .re-card-foot {
+        left: 17px;
+        right: 17px;
+        bottom: 30px;
+    }
+
+    .re-card-foot strong {
+        font-size: 20px;
+    }
+
+    .re-card-foot small {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   F-MOBILE-900 | 모바일 카드 슬라이드 (900px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .reinterpret-section {
+        padding: 65px 0 85px;
+    }
+
+    .reinterpret-inner {
+        width: calc(100% - 30px);
+    }
+
+    /* 상단 물건 이름 */
+
+    .re-object-nav {
+        gap: 12px;
+    }
+
+    .re-nav-row {
+        gap: 8px 18px;
+        flex-wrap: wrap;
+    }
+
+    .re-nav-row label {
+        font-size: clamp(18px, 4.8vw, 34px);
+        letter-spacing: -0.8px;
+    }
+
+    .re-side-text {
+        display: none;
+    }
+
+    /* 카드 영역 */
+
+    .re-panels {
+        margin-top: 65px;
+    }
+
+    /* 넘쳐나는 카드 숨기기 */
+
+    .re-panel {
+        overflow: hidden;
+    }
+
+    /* F-MOBILE-SLIDE | 슬라이드 전체 */
+
+    .re-card-row {
+        display: flex;
+        align-items: flex-end;
+
+        width: 100%;
+        height: 460px;
+
+        gap: 12px;
+
+        overflow: visible;
+
+        /* 이전 스크롤 방식 해제 */
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+
+        transform: translateX(0);
+
+        transition:
+            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 이전 코드의 추가 여백 제거 */
+
+    .re-card-row::after {
+        display: none;
+    }
+
+    /* F-MOBILE-CARD | 모바일 기본 카드 */
+
+    .re-card {
+        flex: 0 0 76%;
+        min-width: 0;
+
+        height: 350px;
+
+        scroll-snap-align: none;
+
+        transition: height 0.45s ease;
+    }
+
+    /* 선택한 카드 */
+
+    .re-card:has(.re-card-radio:checked) {
+        flex: 0 0 76%;
+        height: 440px;
+    }
+
+
+    /* F-MOBILE-MOVE | 카드 선택에 따른 가로 이동 */
+
+    /* 1번 */
+    .re-panel:has(.re-card:nth-child(1) .re-card-radio:checked) .re-card-row {
+        transform: translateX(0);
+    }
+
+    /* 2번 */
+    .re-panel:has(.re-card:nth-child(2) .re-card-radio:checked) .re-card-row {
+        transform: translateX(calc(-76% - 12px));
+    }
+
+    /* 3번 */
+    .re-panel:has(.re-card:nth-child(3) .re-card-radio:checked) .re-card-row {
+        transform: translateX(calc(-152% - 24px));
+    }
+
+    /* 4번 */
+    .re-panel:has(.re-card:nth-child(4) .re-card-radio:checked) .re-card-row {
+        transform: translateX(calc(-228% - 36px));
+    }
+
+
+    /* F-MOBILE-TEXT | 모바일 카드 텍스트 */
+
+    .re-card-head {
+        top: 20px;
+        left: 20px;
+
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    .re-card-foot {
+        left: 20px;
+        right: 20px;
+        bottom: 32px;
+
+        gap: 20px;
+    }
+
+    .re-card-foot strong {
+        font-size: 25px;
+    }
+
+    .re-card-foot small {
+        font-size: 15px;
+    }
+
+
+    /* PC 페이지 표시 숨김 */
+
+    .re-pagination {
+        display: none;
+    }
+
+
+    /* F-MOBILE-ARROWS | 모바일 화살표 */
+
+    .re-mobile-arrows {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+
+        gap: 12px;
+        width: 100%;
+
+        min-height: 46px;
+        margin-top: 20px;
+    }
+
+    /* 화살표 기본 */
+
+    .re-mobile-arrows .re-arrow {
+        display: none;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 46px;
+        height: 46px;
+
+        padding: 0;
+
+        border: 1.5px solid #20211f;
+        border-radius: 50%;
+
+        background-color: transparent;
+        color: #20211f;
+
+        font-family: inherit;
+        font-size: 27px;
+        font-weight: 300;
+        line-height: 1;
+
+        text-decoration: none;
+
+        cursor: pointer;
+        box-sizing: border-box;
+
+        transition:
+            background-color 0.25s ease,
+            color 0.25s ease;
+    }
+
+    /* 1번 카드 선택 시 */
+
+    .re-panel:has(.re-card:nth-child(1) .re-card-radio:checked) .re-step-1 {
+        display: flex;
+    }
+
+    /* 2번 카드 선택 시 */
+
+    .re-panel:has(.re-card:nth-child(2) .re-card-radio:checked) .re-step-2 {
+        display: flex;
+    }
+
+    /* 3번 카드 선택 시 */
+
+    .re-panel:has(.re-card:nth-child(3) .re-card-radio:checked) .re-step-3 {
+        display: flex;
+    }
+
+    /* 4번 카드 선택 시 */
+
+    .re-panel:has(.re-card:nth-child(4) .re-card-radio:checked) .re-step-4 {
+        display: flex;
+    }
+
+    /* 화살표 호버 */
+
+    .re-mobile-arrows label.re-arrow:hover {
+        background-color: #20211f;
+        color: #eeedeb;
+    }
+
+    /* 이동 불가능한 화살표 */
+
+    .re-mobile-arrows .re-disabled {
+        border-color: #cccccc;
+        color: #cccccc;
+
+        cursor: default;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   F-MOBILE-500 | 작은 모바일 (500px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 500px) {
+
+    .reinterpret-inner {
+        width: calc(100% - 30px);
+    }
+
+    .re-object-nav {
+        gap: 8px;
+    }
+
+    .re-nav-row {
+        gap: 6px 14px;
+    }
+
+    .re-nav-row label {
+        font-size: clamp(17px, 4.7vw, 24px);
+    }
+
+    .re-panels {
+        margin-top: 50px;
+    }
+
+    .re-card-row {
+        height: 430px;
+    }
+
+    /* 카드 너비는 변경하지 않음 */
+
+    .re-card {
+        flex: 0 0 76%;
+        height: 320px;
+    }
+
+    .re-card:has(.re-card-radio:checked) {
+        flex: 0 0 76%;
+        height: 410px;
+    }
+
+    .re-card-head {
+        top: 16px;
+        left: 16px;
+        font-size: 16px;
+    }
+
+    .re-card-foot {
+        left: 16px;
+        right: 16px;
+        bottom: 26px;
+        gap: 14px;
+    }
+
+    .re-card-foot strong {
+        font-size: 21px;
+    }
+
+    .re-card-foot small {
+        font-size: 13px;
+    }
+
+    .re-mobile-arrows {
+        margin-top: 18px;
+        gap: 10px;
+    }
+
+    .re-mobile-arrows .re-arrow {
+        width: 43px;
+        height: 43px;
+        font-size: 25px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   F-ACCESSIBILITY | 모션 감소 설정
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .re-panel {
+        animation: none !important;
+    }
+
+    .re-card,
+    .re-card-row,
+    .re-card-image,
+    .re-page-dot,
+    .re-arrow {
+        transition: none !important;
+    }
+
+}
+
+/* ============================================================
+   [G] 오브젝트 확대 / BEYOND ITS PURPOSE
+============================================================ */
+
+
+/* G-BASE-01 | 섹션 전체 */
+
+.beyond-section {
+    position: relative;
+
+    width: 100%;
+    padding: 80px 0 110px;
+
+    background-color: #ed780f;
+    color: #eeedeb;
+
+    overflow: visible;
+}
+
+.beyond-inner {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.beyond-section *,
+.beyond-section *::before,
+.beyond-section *::after {
+    box-sizing: border-box;
+}
+
+
+/* G-BASE-02 | 오브젝트 선택 라디오 버튼 */
+
+.beyond-radio {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+
+/* G-BASE-03 | 제목 */
+
+.beyond-heading {
+    width: 100%;
+    padding: 0 6%;
+
+    text-align: right;
+}
+
+.beyond-heading p {
+    margin: 0 0 4px;
+
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.beyond-heading h2 {
+    margin: 0;
+
+    font-size: clamp(48px, 6.5vw, 100px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -2px;
+
+    color: #eeedeb;
+}
+
+
+/* G-BASE-04 | 갤러리 레이아웃 */
+
+.beyond-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    width: 77%;
+    max-width: 1110px;
+    height: 700px;
+
+    gap: 20px;
+    margin-top: 75px;
+}
+
+
+/* 왼쪽 4개 */
+
+.beyond-left {
+    display: grid;
+
+    grid-template-rows:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* 가운데 숟가락 */
+
+.beyond-center {
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* 오른쪽 3개 */
+
+.beyond-right {
+    display: grid;
+
+    grid-template-rows:
+        1.7fr 1.35fr 1fr;
+
+    gap: 20px;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* G-BASE-05 | 개별 오브젝트 */
+
+.beyond-item {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    /* 기본 확대 위치 */
+    --zoom-x: 50%;
+    --zoom-y: 50%;
+
+    /* 기본 반투명 영역 위치 */
+    --lens-x: 33.333%;
+    --lens-y: 33.333%;
+}
+
+
+/* 호버한 카드 위로 */
+
+.beyond-item:hover {
+    z-index: 100;
+}
+
+
+/* G-BASE-06 | 오브젝트 카드 */
+
+.beyond-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    background-color: #eeedeb;
+    overflow: hidden;
+
+    /* 오른쪽 아래 사선 */
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 30px),
+            calc(100% - 30px) 100%,
+            0 100%);
+}
+
+
+/* G-BASE-07 | 오브젝트 이미지 */
+
+.beyond-image {
+    display: block;
+
+    width: 85%;
+    height: 85%;
+
+    object-fit: contain;
+    object-position: center;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* 숟가락 이미지 */
+
+.beyond-spoon .beyond-image {
+    width: 85%;
+    height: 94%;
+}
+
+
+/* G-BASE-08 | 호버 감지 영역 */
+
+/* 이미지 위 3x3 감지 영역 */
+
+.beyond-zones {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+    z-index: 5;
+}
+
+.beyond-spot {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: zoom-in;
+}
+
+
+/* G-BASE-09 | 마우스 가로 위치 */
+
+/* 왼쪽 */
+
+.beyond-item:has(.beyond-spot:nth-child(3n + 1):hover) {
+    --zoom-x: 0%;
+    --lens-x: 0%;
+}
+
+
+/* 가운데 */
+
+.beyond-item:has(.beyond-spot:nth-child(3n + 2):hover) {
+    --zoom-x: 50%;
+    --lens-x: 33.333%;
+}
+
+
+/* 오른쪽 */
+
+.beyond-item:has(.beyond-spot:nth-child(3n):hover) {
+    --zoom-x: 100%;
+    --lens-x: 66.666%;
+}
+
+
+/* G-BASE-10 | 마우스 세로 위치 */
+
+/* 위쪽 */
+
+.beyond-item:has(.beyond-spot:nth-child(-n + 3):hover) {
+    --zoom-y: 0%;
+    --lens-y: 0%;
+}
+
+
+/* 가운데 */
+
+.beyond-item:has(.beyond-spot:nth-child(n + 4):nth-child(-n + 6):hover) {
+    --zoom-y: 50%;
+    --lens-y: 33.333%;
+}
+
+
+/* 아래쪽 */
+
+.beyond-item:has(.beyond-spot:nth-child(n + 7):hover) {
+    --zoom-y: 100%;
+    --lens-y: 66.666%;
+}
+
+
+/* G-BASE-11 | 확대 렌즈 */
+
+/* 원본 위 반투명 사각형 */
+
+.beyond-lens {
+    position: absolute;
+
+    left: var(--lens-x);
+    top: var(--lens-y);
+
+    width: 33.333%;
+    height: 33.333%;
+
+    background-color:
+        rgba(255, 255, 255, 0.38);
+
+    border:
+        1px solid rgba(32, 33, 31, 0.65);
+
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 4;
+
+    /* 확대 영역이 부드럽게 이동 */
+    transition:
+        left 0.23s ease,
+        top 0.23s ease,
+        opacity 0.18s ease;
+}
+
+
+/* 카드에 마우스를 올렸을 때 */
+
+.beyond-item:hover .beyond-lens {
+    opacity: 1;
+}
+
+
+/* G-BASE-12 | 호버 확대 미리보기 */
+
+/* 원본 옆에 나타나는 확대 이미지 창 */
+
+.beyond-preview {
+    position: fixed;
+
+    top: 50%;
+    right: 24px;
+
+    width: clamp(230px, 26vw, 350px);
+
+    background-color: #eeedeb;
+
+    border: 2px solid #20211f;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.28);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateY(-50%);
+
+    z-index: 9000;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+
+/* 호버 시 확대창 표시 */
+
+.beyond-item:hover .beyond-preview {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* G-BASE-13 | 미리보기 이미지 */
+
+/* 확대 이미지를 보여주는 공간 */
+
+.beyond-preview-image {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+    background-color: #eeedeb;
+}
+
+
+/* 확대 이미지 */
+
+.beyond-preview-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    /* 확대 비율 */
+    transform: scale(3);
+
+    /* 호버 영역에 따라 확대 기준 변경 */
+    transform-origin:
+        var(--zoom-x) var(--zoom-y);
+
+    /* 확대 위치가 부드럽게 전환 */
+    transition:
+        transform-origin 0.23s ease;
+}
+
+
+/* 확대창 하단 글씨 */
+
+.beyond-preview>span {
+    display: block;
+
+    padding: 11px 15px;
+
+    background-color: #20211f;
+    color: #eeedeb;
+
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+
+/* G-BASE-14 | 클릭 확대 팝업 */
+
+/* 중앙 확대 영역 */
+
+.beyond-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    z-index: 10000;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+
+/* 뒤쪽 검은 배경 */
+
+.beyond-backdrop {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    background-color:
+        rgba(0, 0, 0, 0.78);
+
+    cursor: zoom-out;
+}
+
+
+/* 중앙 확대 카드 */
+
+.beyond-modal {
+    position: relative;
+
+    width: min(80vw, 650px);
+    height: min(78vh, 650px);
+
+    padding: 55px 45px 35px;
+
+    background-color: #eeedeb;
+    color: #20211f;
+
+    z-index: 1;
+
+    overflow: hidden;
+
+    transform:
+        translateY(30px) scale(0.92);
+
+    transition:
+        transform 0.35s ease;
+}
+
+
+/* 오른쪽 아래 사선 장식 */
+
+.beyond-modal::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: #20211f;
+
+    clip-path: polygon(100% 0,
+            100% 100%,
+            0 100%);
+
+    pointer-events: none;
+}
+
+
+/* G-BASE-15 | 팝업 닫기 버튼 */
+
+.beyond-close {
+    position: absolute;
+
+    top: 12px;
+    right: 20px;
+
+    font-size: 38px;
+    line-height: 1;
+
+    color: #20211f;
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+
+/* G-BASE-16 | 팝업 이미지 */
+
+.beyond-focus {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+}
+
+
+/* 선택한 물건 이미지 */
+
+.beyond-focus img {
+    display: block;
+
+    width: 100%;
+    min-height: 0;
+
+    flex: 1;
+
+    object-fit: contain;
+}
+
+
+/* 물건 이름 */
+
+.beyond-focus figcaption {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+
+/* G-BASE-17 | 팝업 열기 */
+
+/* 물건 클릭 시 팝업 열기 */
+
+#beyond-key:checked~.beyond-overlay,
+#beyond-comb:checked~.beyond-overlay,
+#beyond-clip:checked~.beyond-overlay,
+#beyond-whisk:checked~.beyond-overlay,
+#beyond-spoon:checked~.beyond-overlay,
+#beyond-brush:checked~.beyond-overlay,
+#beyond-cup:checked~.beyond-overlay,
+#beyond-cap:checked~.beyond-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* 확대 카드 등장 */
+
+#beyond-key:checked~.beyond-overlay .beyond-modal,
+#beyond-comb:checked~.beyond-overlay .beyond-modal,
+#beyond-clip:checked~.beyond-overlay .beyond-modal,
+#beyond-whisk:checked~.beyond-overlay .beyond-modal,
+#beyond-spoon:checked~.beyond-overlay .beyond-modal,
+#beyond-brush:checked~.beyond-overlay .beyond-modal,
+#beyond-cup:checked~.beyond-overlay .beyond-modal,
+#beyond-cap:checked~.beyond-overlay .beyond-modal {
+    transform:
+        translateY(0) scale(1);
+}
+
+
+/* G-BASE-18 | 선택된 이미지 표시 */
+
+/* 선택한 물건만 중앙에 표시 */
+
+#beyond-key:checked~.beyond-overlay .beyond-focus-key,
+#beyond-comb:checked~.beyond-overlay .beyond-focus-comb,
+#beyond-clip:checked~.beyond-overlay .beyond-focus-clip,
+#beyond-whisk:checked~.beyond-overlay .beyond-focus-whisk,
+#beyond-spoon:checked~.beyond-overlay .beyond-focus-spoon,
+#beyond-brush:checked~.beyond-overlay .beyond-focus-brush,
+#beyond-cup:checked~.beyond-overlay .beyond-focus-cup,
+#beyond-cap:checked~.beyond-overlay .beyond-focus-cap {
+    display: flex;
+}
+
+
+/* ------------------------------------------------------------
+   G-TABLET-1000 | 태블릿 (1000px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1000px) {
+
+    .beyond-section {
+        padding: 70px 0 90px;
+    }
+
+    .beyond-heading h2 {
+        font-size: clamp(45px, 7vw, 75px);
+    }
+
+    .beyond-gallery {
+        width: 92%;
+        height: 580px;
+
+        gap: 14px;
+        margin-top: 65px;
+    }
+
+    .beyond-left,
+    .beyond-right {
+        gap: 14px;
+    }
+
+    .beyond-preview {
+        width: 230px;
+        right: 15px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   G-MOBILE-600 | 모바일 (600px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+
+    .beyond-section {
+        padding: 65px 0 80px;
+    }
+
+
+    /* 모바일 제목 */
+
+    .beyond-heading {
+        padding: 0 20px;
+    }
+
+    .beyond-heading p {
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    .beyond-heading h2 {
+        font-size: clamp(35px, 9vw, 48px);
+        letter-spacing: -1px;
+    }
+
+
+    /* 모바일 전체 갤러리 */
+
+    .beyond-gallery {
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 32px);
+        height: auto;
+
+        margin: 50px auto 0;
+        gap: 14px;
+    }
+
+
+    /* 왼쪽 4개: 2열 */
+
+    .beyond-left {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        grid-template-rows:
+            repeat(2, 145px);
+
+        gap: 14px;
+    }
+
+
+    /* 중앙 숟가락 */
+
+    .beyond-center {
+        width: 100%;
+        height: 380px;
+    }
+
+
+    /* 오른쪽 3개 */
+
+    .beyond-right {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        grid-template-rows:
+            160px 145px;
+
+        gap: 14px;
+    }
+
+
+    /* 칫솔을 가로 2칸으로 */
+
+    .beyond-brush {
+        grid-column: 1 / -1;
+    }
+
+
+    /* 카드 사선 작게 */
+
+    .beyond-card {
+        clip-path: polygon(0 0,
+                100% 0,
+                100% calc(100% - 20px),
+                calc(100% - 20px) 100%,
+                0 100%);
+    }
+
+
+    /* 중앙 확대 화면 */
+
+    .beyond-modal {
+        width: calc(100vw - 40px);
+        height: min(65vh, 480px);
+
+        padding: 45px 25px 30px;
+    }
+
+    .beyond-close {
+        font-size: 32px;
+    }
+
+    .beyond-focus figcaption {
+        font-size: 16px;
+    }
+
+
+    /* 모바일에서는 호버 확대창 숨기기 */
+
+    .beyond-preview,
+    .beyond-lens {
+        display: none !important;
+    }
+
+    .beyond-spot {
+        cursor: pointer;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   G-TOUCH | 터치 기기
+------------------------------------------------------------ */
+
+@media (hover: none) {
+
+    .beyond-preview,
+    .beyond-lens {
+        display: none !important;
+    }
+
+    .beyond-spot {
+        cursor: pointer;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   G-ACCESSIBILITY | 모션 감소 설정
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .beyond-preview,
+    .beyond-lens,
+    .beyond-preview-image img,
+    .beyond-overlay,
+    .beyond-modal {
+        transition: none !important;
+    }
+
+}
+
+/* ============================================================
+   [H] 아이디어 입력 / WHAT WOULD YOU MAKE OF IT?
+============================================================ */
+
+.idea-section {
+    width: 100%;
+    padding: 100px 0 90px;
+
+    background: #eeedeb;
+    color: #20211f;
+}
+
+.idea-section *,
+.idea-archive-section * {
+    box-sizing: border-box;
+}
+
+.idea-inner {
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* 완료 화면 전환용 체크박스 */
+
+.idea-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.idea-content {
+    width: 86%;
+    margin: 0 auto;
+}
+
+
+/* H-BASE-01 | 제목 */
+
+.idea-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.idea-heading h2 {
+    margin: 0;
+
+    font-size: clamp(36px, 4.25vw, 70px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.idea-heading p {
+    margin: 16px 0 0;
+
+    font-size: clamp(16px, 1.6vw, 28px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* H-BASE-02 | 아이디어 입력창 */
+
+.idea-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.idea-input-label {
+    display: none;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #777777;
+}
+
+.idea-textarea {
+    display: block;
+
+    width: 100%;
+    height: 180px;
+    padding: 28px 40px;
+
+    border: 1px solid #a3a3a0;
+    border-radius: 0;
+
+    background: transparent;
+    color: #20211f;
+
+    outline: none;
+    resize: vertical;
+
+    font-family: inherit;
+    font-size: clamp(17px, 1.65vw, 30px);
+    font-weight: 300;
+    line-height: 1.5;
+
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.idea-textarea::placeholder {
+    color: #a6a6a3;
+    opacity: 1;
+}
+
+.idea-textarea:focus {
+    border-color: #20211f;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
+/* H-BASE-03 | 아이디어 추가 버튼 */
+
+.idea-add-wrap {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 38px;
+}
+
+.idea-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 320px;
+    min-height: 74px;
+
+    padding: 14px 35px;
+
+    background: #a1a19f;
+    color: #f5f5f5;
+
+    border-radius: 100px;
+
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.idea-add-btn span {
+    font-size: 35px;
+    transition: transform 0.25s ease;
+}
+
+.idea-add-btn:hover {
+    background: #20211f;
+}
+
+.idea-add-btn:hover span {
+    transform: translate(4px, -4px);
+}
+
+/* 입력하지 않았을 때 클릭 비활성화 */
+
+.idea-content:has(.idea-textarea:placeholder-shown) .idea-add-btn {
+    opacity: 0.55;
+    pointer-events: none;
+    cursor: default;
+}
+
+/* 입력 후 버튼 활성화 */
+
+.idea-content:has(.idea-textarea:not(:placeholder-shown)) .idea-add-btn {
+    background: #20211f;
+    opacity: 1;
+}
+
+/* 키보드 포커스 */
+
+.idea-toggle:focus-visible~.idea-content .idea-add-btn {
+    outline: 2px solid #20211f;
+    outline-offset: 4px;
+}
+
+
+/* H-BASE-04 | 완료 메시지 */
+
+/* 기본 상태에서는 숨김 */
+
+.idea-complete {
+    display: none;
+
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom: 38px;
+}
+
+/* 체크 아이콘 */
+
+.idea-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 22px;
+
+    border: 1.5px solid #408f6c;
+    border-radius: 50%;
+
+    color: #408f6c;
+
+    font-size: 31px;
+    font-weight: 300;
+}
+
+.idea-complete h2 {
+    margin: 0;
+
+    font-size: clamp(30px, 4vw, 62px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.idea-complete p {
+    margin: 18px 0 0;
+
+    font-size: clamp(15px, 1.35vw, 22px);
+    line-height: 1.6;
+    color: #666666;
+    word-break: keep-all;
+}
+
+.idea-demo-note {
+    margin-top: 13px;
+
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+
+/* H-BASE-05 | 완료 후 버튼 */
+
+.idea-complete-actions {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-top: 38px;
+}
+
+/* VIEW IDEA ARCHIVE */
+
+.idea-archive-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 62px;
+    padding: 15px 30px;
+
+    border-radius: 100px;
+
+    background: #20211f;
+    color: #f5f5f5;
+
+    font-size: 20px;
+    font-weight: 300;
+    text-decoration: none;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.idea-archive-btn:hover {
+    background: #408f6c;
+    transform: translateY(-2px);
+}
+
+/* EDIT MY IDEA */
+
+.idea-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 62px;
+    padding: 15px 30px;
+
+    border: 1px solid #20211f;
+    border-radius: 100px;
+
+    color: #20211f;
+    background: transparent;
+
+    font-size: 20px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.idea-edit-btn:hover {
+    background: #20211f;
+    color: #ffffff;
+}
+
+
+/* H-BASE-06 | 추가 버튼 클릭 후 상태 */
+
+/* 기존 제목 숨김 */
+
+.idea-toggle:checked~.idea-content .idea-heading {
+    display: none;
+}
+
+/* 완료 안내 표시 */
+
+.idea-toggle:checked~.idea-content .idea-complete {
+    display: flex;
+    animation: idea-fade-up 0.45s ease both;
+}
+
+/* 작성한 문구 확인용 라벨 표시 */
+
+.idea-toggle:checked~.idea-content .idea-input-label {
+    display: block;
+}
+
+/* 입력 영역 디자인 변경 */
+
+.idea-toggle:checked~.idea-content .idea-textarea {
+    background: #eeedeb;
+    border-color: #c5c5c2;
+    min-height: 140px;
+}
+
+/* 기존 ADD 버튼 숨김 */
+
+.idea-toggle:checked~.idea-content .idea-add-wrap {
+    display: none;
+}
+
+/* 완료 후 버튼 표시 */
+
+.idea-toggle:checked~.idea-content .idea-complete-actions {
+    display: flex;
+    animation: idea-fade-up 0.45s ease both;
+}
+
+/* 등장 모션 */
+
+@keyframes idea-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   [I] 아이디어 모음 / IDEA ARCHIVE
+============================================================ */
+
+.idea-archive-section {
+    width: 100%;
+    padding: 100px 0 115px;
+
+    background: #eeedeb;
+    color: #20211f;
+
+    scroll-margin-top: 30px;
+}
+
+.idea-archive-inner {
+    width: 86%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* I-BASE-01 | 아카이브 제목 */
+
+.idea-archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.idea-archive-number {
+    margin: 0 0 14px;
+
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #777777;
+}
+
+.idea-archive-heading h2 {
+    margin: 0;
+
+    font-size: clamp(46px, 6vw, 90px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.idea-archive-subtitle {
+    margin: 15px 0 0;
+
+    font-size: 20px;
+    font-weight: 300;
+    color: #666666;
+}
+
+.idea-archive-count {
+    padding-bottom: 5px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #888888;
+
+    white-space: nowrap;
+}
+
+
+/* I-BASE-02 | 카드 그리드 */
+
+.idea-archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+/* I-BASE-03 | 개별 카드 */
+
+.idea-archive-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 290px;
+    padding: 27px;
+
+    background: #e2e1dd;
+    color: #20211f;
+
+    /* 오른쪽 아래 사선 모서리 */
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 28px),
+            calc(100% - 28px) 100%,
+            0 100%);
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.idea-archive-card:hover {
+    background: #d7d9d2;
+    transform: translateY(-5px);
+}
+
+/* 카드 상단 */
+
+.idea-card-top {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    color: #777777;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* 아이디어 문장 */
+
+.idea-card-text {
+    margin: 35px 0;
+
+    font-size: clamp(19px, 1.8vw, 20px);
+    font-weight: 400;
+    line-height: 1.5;
+
+    word-break: keep-all;
+}
+
+/* 카드 하단 */
+
+.idea-card-bottom {
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    color: #777777;
+}
+
+
+/* I-BASE-04 | 아카이브 하단 */
+
+.idea-archive-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 35px;
+    margin-top: 45px;
+
+    border-top: 1px solid #bcbcb8;
+}
+
+.idea-archive-footer p {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 300;
+    color: #777777;
+}
+
+/* 다시 아이디어 작성하기 */
+
+.idea-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+
+    border: 1px solid #20211f;
+    border-radius: 50px;
+
+    color: #20211f;
+    text-decoration: none;
+
+    font-size: 14px;
+    letter-spacing: 0.3px;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.idea-back-btn:hover {
+    background: #20211f;
+    color: #ffffff;
+}
+
+
+/* ------------------------------------------------------------
+   I-TABLET-1000 | 태블릿 (1000px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1000px) {
+
+    .idea-section {
+        padding: 85px 0 80px;
+    }
+
+    .idea-content,
+    .idea-archive-inner {
+        width: 88%;
+    }
+
+    .idea-textarea {
+        height: 170px;
+        padding: 25px 30px;
+        font-size: 20px;
+    }
+
+    .idea-archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .idea-archive-card {
+        min-height: 250px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   I-MOBILE-600 | 모바일 (600px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+
+    /* 작성 섹션 */
+
+    .idea-section {
+        padding: 75px 0 85px;
+    }
+
+    .idea-content {
+        width: calc(100% - 40px);
+    }
+
+    .idea-heading {
+        margin-bottom: 38px;
+    }
+
+    .idea-heading h2 {
+        font-size: clamp(32px, 8vw, 42px);
+        letter-spacing: -1px;
+        word-break: keep-all;
+    }
+
+    .idea-heading p {
+        margin-top: 15px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .idea-textarea {
+        height: 185px;
+        padding: 20px;
+
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .idea-add-wrap {
+        margin-top: 30px;
+    }
+
+    .idea-add-btn {
+        min-width: 218px;
+        min-height: 56px;
+
+        padding: 12px 23px;
+        gap: 9px;
+
+        font-size: 20px;
+    }
+
+    .idea-add-btn span {
+        font-size: 25px;
+    }
+
+
+    /* 완료 안내 */
+
+    .idea-complete {
+        margin-bottom: 28px;
+    }
+
+    .idea-check {
+        width: 54px;
+        height: 54px;
+
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .idea-complete h2 {
+        font-size: 32px;
+        letter-spacing: -0.5px;
+    }
+
+    .idea-complete p {
+        margin-top: 14px;
+        font-size: 15px;
+    }
+
+    .idea-complete-actions {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .idea-archive-btn,
+    .idea-edit-btn {
+        min-height: 55px;
+        font-size: 16px;
+    }
+
+
+    /* 아카이브 섹션 */
+
+    .idea-archive-section {
+        padding: 75px 0 85px;
+    }
+
+    .idea-archive-inner {
+        width: calc(100% - 40px);
+    }
+
+    .idea-archive-heading {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .idea-archive-number {
+        font-size: 11px;
+    }
+
+    .idea-archive-heading h2 {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+    }
+
+    .idea-archive-subtitle {
+        font-size: 15px;
+    }
+
+    .idea-archive-count {
+        font-size: 11px;
+    }
+
+    /* 카드 세로 배치 */
+
+    .idea-archive-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .idea-archive-card {
+        min-height: 220px;
+        padding: 22px;
+    }
+
+    .idea-card-top {
+        font-size: 10px;
+    }
+
+    .idea-card-text {
+        margin: 28px 0;
+        font-size: 20px;
+    }
+
+    /* 하단 */
+
+    .idea-archive-footer {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 22px;
+        margin-top: 35px;
+        padding-top: 28px;
+    }
+
+    .idea-archive-footer p {
+        font-size: 15px;
+    }
+
+    .idea-back-btn {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   I-ACCESSIBILITY | 모션 감소 설정
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .idea-complete,
+    .idea-complete-actions {
+        animation: none !important;
+    }
+
+    .idea-add-btn,
+    .idea-add-btn span,
+    .idea-archive-btn,
+    .idea-edit-btn,
+    .idea-archive-card,
+    .idea-back-btn {
+        transition: none !important;
+    }
+
+}
+
+/* ============================================================
+   [J] 하단 정보 / FOOTER
+============================================================ */
+
+.site-footer {
+    width: 100%;
+    background-color: #20211f;
+    color: #f5f5f5;
+
+    box-sizing: border-box;
+}
+
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+    box-sizing: border-box;
+}
+
+
+/* J-BASE-01 | 푸터 전체 레이아웃 */
+
+.footer-main {
+    width: calc(100% - 14%);
+    max-width: 1320px;
+
+    min-height: 790px;
+    margin: 0 auto;
+
+    padding: 65px 0 130px;
+}
+
+
+/* J-BASE-02 | 소개 문구 */
+
+.footer-intro {
+    display: grid;
+
+    grid-template-columns: 1.3fr 0.9fr;
+
+    align-items: end;
+    gap: 80px;
+}
+
+
+/* 왼쪽 큰 타이포 */
+
+.footer-slogan {
+    margin: 0;
+
+    font-size: clamp(55px, 7vw, 110px);
+    font-weight: 400;
+
+    line-height: 1.16;
+    letter-spacing: -2px;
+
+    color: #ffffff;
+}
+
+
+/* 오른쪽 소개 문구 */
+
+.footer-description {
+    max-width: 550px;
+    margin: 0 0 10px;
+
+    font-size: clamp(16px, 1.4vw, 21px);
+    font-weight: 300;
+
+    line-height: 1.65;
+    letter-spacing: -0.3px;
+
+    color: #d8d8d8;
+
+    word-break: keep-all;
+}
+
+
+/* J-BASE-03 | 푸터 메뉴 */
+
+.footer-navigation {
+    display: grid;
+
+    grid-template-columns:
+        0.95fr 0.9fr 1.1fr 1.2fr;
+
+    gap: 35px;
+
+    margin-top: 95px;
+}
+
+
+/* J-BASE-04 | 메뉴 제목 */
+
+.footer-menu h3 {
+    margin: 0 0 22px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    color: #f5f5f5;
+}
+
+
+/* J-BASE-05 | 메뉴 링크 */
+
+.footer-menu ul {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.footer-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-menu a {
+    display: inline-block;
+
+    font-size: 15px;
+    font-weight: 300;
+
+    line-height: 1.3;
+    text-decoration: none;
+
+    color: #dddddd;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* 링크 호버 */
+
+.footer-menu a:hover {
+    color: #ed780f;
+    transform: translateX(4px);
+}
+
+
+/* J-BASE-06 | 하단 정보 */
+
+.footer-bottom {
+    width: 100%;
+
+    border-top: 1px solid #777777;
+}
+
+
+/* 하단 저작권 정보 */
+
+.footer-bottom-inner {
+    display: grid;
+
+    grid-template-columns: 1fr 1.4fr 1fr;
+    align-items: center;
+
+    width: calc(100% - 14%);
+    max-width: 1320px;
+
+    margin: 0 auto;
+    padding: 35px 0 0;
+
+    gap: 25px;
+}
+
+.footer-copyright,
+.footer-disclaimer {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 300;
+
+    line-height: 1.5;
+    color: #c9c9c9;
+}
+
+.footer-copyright {
+    text-align: left;
+}
+
+.footer-disclaimer {
+    text-align: center;
+}
+
+
+/* J-BASE-07 | 맨 위로 이동 버튼 */
+
+.footer-back-top {
+    display: inline-flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #d6d6d6;
+
+    font-size: 13px;
+    font-weight: 300;
+
+    text-decoration: none;
+
+    transition: color 0.25s ease;
+}
+
+.footer-back-top span {
+    display: inline-block;
+
+    font-size: 20px;
+    line-height: 0.7;
+
+    transition: transform 0.25s ease;
+}
+
+.footer-back-top:hover {
+    color: #ed780f;
+}
+
+.footer-back-top:hover span {
+    transform: translateY(-5px);
+}
+
+
+/* J-BASE-08 | 하단 브랜드명 */
+
+.footer-brand {
+    width: 100%;
+
+    padding: 40px 20px 35px;
+
+    text-align: center;
+
+    color: #f5f5f5;
+
+    font-size: clamp(25px, 2.4vw, 38px);
+    font-weight: 400;
+
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+
+/* ------------------------------------------------------------
+   J-TABLET-1100 | 태블릿 (1100px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+    .footer-main {
+        width: calc(100% - 10%);
+
+        min-height: 680px;
+        padding: 65px 0 110px;
+    }
+
+    .footer-intro {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 40px;
+    }
+
+    .footer-slogan {
+        font-size: clamp(50px, 6.6vw, 80px);
+    }
+
+    .footer-description {
+        font-size: 16px;
+    }
+
+    .footer-navigation {
+        gap: 22px;
+        margin-top: 85px;
+    }
+
+    .footer-menu h3 {
+        font-size: 14px;
+    }
+
+    .footer-menu a {
+        font-size: 13px;
+    }
+
+    .footer-bottom-inner {
+        width: calc(100% - 10%);
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   J-MOBILE-700 | 모바일 (700px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    .footer-main {
+        width: calc(100% - 40px);
+
+        min-height: auto;
+        padding: 65px 0 85px;
+    }
+
+
+    /* 상단 소개 세로 배치 */
+
+    .footer-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 35px;
+    }
+
+    .footer-slogan {
+        font-size: clamp(43px, 9vw, 65px);
+
+        line-height: 1.16;
+        letter-spacing: -1px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+
+        margin: 0;
+
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+
+    /* 메뉴 2열 */
+
+    .footer-navigation {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 45px 20px;
+        margin-top: 75px;
+    }
+
+    .footer-menu h3 {
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .footer-menu ul {
+        gap: 11px;
+    }
+
+    .footer-menu a {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+
+    /* 하단 */
+
+    .footer-bottom-inner {
+        display: grid;
+
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+
+        width: calc(100% - 40px);
+        padding-top: 30px;
+    }
+
+    .footer-copyright {
+        grid-column: 1;
+        grid-row: 1;
+
+        font-size: 11px;
+    }
+
+    .footer-back-top {
+        grid-column: 2;
+        grid-row: 1;
+
+        font-size: 11px;
+    }
+
+    .footer-disclaimer {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        text-align: left;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+
+    /* 하단 브랜드 */
+
+    .footer-brand {
+        padding: 50px 20px 35px;
+
+        font-size: clamp(23px, 6vw, 32px);
+        letter-spacing: -0.5px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   J-MOBILE-390 | 작은 모바일 (390px 이하)
+------------------------------------------------------------ */
+
+@media (max-width: 390px) {
+
+    .footer-slogan {
+        font-size: 42px;
+    }
+
+    .footer-description {
+        font-size: 14px;
+    }
+
+    .footer-navigation {
+        gap: 40px 14px;
+    }
+
+    .footer-menu a {
+        font-size: 12px;
+    }
+
+    .footer-brand {
+        font-size: 23px;
+    }
+
+}
+
+
+/* ------------------------------------------------------------
+   J-ACCESSIBILITY | 모션 감소 설정
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .footer-menu a,
+    .footer-back-top,
+    .footer-back-top span {
+        transition: none !important;
+    }
+
+}
