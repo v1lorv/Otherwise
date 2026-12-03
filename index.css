@@ -4668,10 +4668,17 @@ header .mobile-menu {
 
 
 /* 오른쪽 아래 사선 장식 */
+.beyond-modal {
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 40px),
+            calc(100% - 40px) 100%,
+            0 100%);
+}
 
 .beyond-modal::after {
     content: "";
-
+    display: none;
     position: absolute;
     right: 0;
     bottom: 0;
