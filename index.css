@@ -1569,10 +1569,18 @@ header .mobile-menu {
 }
 
 
-/* 선택된 카드만 넓게 */
+/* PC: 선택된 라디오 카드만 넓게 */
+@media (width > 900px) {
+    .floor-item:has(.floor-radio:checked) {
+        flex-grow: 5.2;
+    }
+}
 
-.floor-item:has(.floor-check:checked) {
-    flex-grow: 5.2;
+/* 모바일: 기존 체크박스 방식 유지 */
+@media (max-width: 900px) {
+    .floor-item:has(.floor-check:checked) {
+        flex-grow: 5.2;
+    }
 }
 
 
@@ -1592,13 +1600,31 @@ header .mobile-menu {
 }
 
 
-/* 라디오 버튼 숨기기 */
+/* 체크박스와 라디오 버튼 숨기기 */
 
-.floor-check {
+.floor-check,
+.floor-radio {
     position: absolute;
     width: 1px;
     height: 1px;
     opacity: 0;
+}
+
+/* 화면 크기에 따라 입력 방식 분리 */
+@media (width > 900px) {
+
+    .floor-check,
+    .floor-check+.floor-header {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .floor-radio,
+    .floor-header.floor-header-desktop {
+        display: none;
+    }
 }
 
 
@@ -1623,7 +1649,8 @@ header .mobile-menu {
 
 /* 펼쳐진 카드의 왼쪽 영역 */
 
-.floor-check:checked+.floor-header {
+.floor-check:checked+.floor-header,
+.floor-radio:checked+.floor-header {
     width: 43%;
 }
 
@@ -1679,8 +1706,16 @@ header .mobile-menu {
 
 /* 선택된 카드의 콘텐츠만 표시 */
 
-.floor-check:checked~.floor-content {
-    display: block;
+@media (width > 900px) {
+    .floor-radio:checked~.floor-content {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    .floor-check:checked~.floor-content {
+        display: block;
+    }
 }
 
 
@@ -1741,6 +1776,7 @@ header .mobile-menu {
     background-color: #292a27;
 }
 
+.floor-radio:focus-visible+.floor-header,
 .floor-check:focus-visible+.floor-header {
     outline: 2px solid #ed7813;
     outline-offset: -3px;
@@ -3156,6 +3192,22 @@ header .mobile-menu {
    E-MOBILE-700 | 모바일 오브젝트 전시 (700px 이하)
    9개 오브젝트 자유 배치 + 전시 영역 중앙 영화 장면
 ------------------------------------------------------------ */
+/* E-MOBILE-FOCUS | 클릭 시 스크롤 이동 방지 */
+
+.archive-check {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+}
 
 @media (max-width: 700px) {
 
@@ -4159,12 +4211,18 @@ header .mobile-menu {
 /* G-BASE-02 | 오브젝트 선택 라디오 버튼 */
 
 .beyond-radio {
-    position: absolute;
+    position: fixed;
+    top: 50%;
+    left: 50%;
 
     width: 1px;
     height: 1px;
+    margin: 0;
+    padding: 0;
 
     opacity: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
 }
 
 
