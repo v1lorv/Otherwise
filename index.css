@@ -3471,12 +3471,13 @@ header .mobile-menu {
 
 .re-object-radio,
 .re-card-radio {
-    position: absolute;
-
+    position: fixed;
+    top: 50%;
+    left: 50%;
     width: 1px;
     height: 1px;
-
     opacity: 0;
+    pointer-events: none;
 }
 
 
