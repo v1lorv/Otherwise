@@ -36,6 +36,8 @@ body {
     background-color: #20201e;
     color: #eeeeee;
     font-family: "SUIT Variable", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
 a {
@@ -790,22 +792,21 @@ nav a:hover {
     transition: background-color 0.3s;
 }
 
-.button-gray {
+/* 기본 상태 */
+.button-gray,
+.button-orange {
     background-color: #55555599;
 }
 
-.button-orange {
-    background-color: #92551f;
+/* 호버 상태 */
+.main-buttons .button:hover {
+    background-color: #ed781355;
 }
 
-.button-gray:hover {
-    background-color: #777777;
-}
-
-.button-orange:hover {
+/* 클릭 상태 */
+.main-buttons .button:active {
     background-color: #ed7813;
 }
-
 
 /* B-BASE-13 | 하단 소개 문구 */
 
@@ -1971,10 +1972,10 @@ header .mobile-menu {
         display: block;
         position: relative;
 
-        width: 36px;
-        height: 36px;
+        width: 28px;
+        height: 28px;
 
-        border: 2px solid #eeeeee;
+        border: 1px solid #eeeeee;
         border-radius: 50%;
 
         flex-shrink: 0;
@@ -1984,8 +1985,8 @@ header .mobile-menu {
         content: "";
         position: absolute;
 
-        width: 17px;
-        height: 2px;
+        width: 12px;
+        height: 1px;
 
         background-color: #eeeeee;
 
@@ -1998,8 +1999,8 @@ header .mobile-menu {
         content: "";
         position: absolute;
 
-        width: 2px;
-        height: 17px;
+        width: 1px;
+        height: 12px;
 
         background-color: #eeeeee;
 
@@ -2111,8 +2112,8 @@ header .mobile-menu {
     }
 
     .floor-toggle {
-        width: 32px;
-        height: 32px;
+        width: 25px;
+        height: 25px;
     }
 
     .floor-description {
@@ -2406,10 +2407,13 @@ header .mobile-menu {
 /* 실제 라디오 버튼 숨기기 */
 
 .perspective-radio {
-    position: absolute;
+    position: fixed;
+    top: 50%;
+    left: 50%;
     width: 1px;
     height: 1px;
     opacity: 0;
+    pointer-events: none;
 }
 
 
@@ -2666,6 +2670,20 @@ header .mobile-menu {
 
     .perspective-intro p {
         font-size: 14px;
+    }
+
+    .perspective-radio {
+        display: none;
+    }
+
+    .perspective-tabs {
+        order: 3;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 10px;
+        margin-top: 12vw;
+        margin-bottom: 20px;
     }
 
     .perspective-tabs {
@@ -4321,13 +4339,7 @@ header .mobile-menu {
     min-width: 0;
     min-height: 0;
 
-    /* 기본 확대 위치 */
-    --zoom-x: 50%;
-    --zoom-y: 50%;
 
-    /* 기본 반투명 영역 위치 */
-    --lens-x: 33.333%;
-    --lens-y: 33.333%;
 }
 
 
