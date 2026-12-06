@@ -1,3 +1,10 @@
+/* 수업 기준 반응형 분기점
+   PC: 1024px 이상 / Tablet: 768~1023px / Mobile: 767px 이하
+   기본 CSS는 PC용이며, 1023px 이하 공통 규칙 위에 767px 이하 모바일 규칙을 적용합니다.
+   768~1023px 전용 규칙도 유지합니다.
+   기존 검색용 섹션 이름은 주석에 함께 표기했습니다.
+*/
+
 /* ============================================================
    OTHERWISE | CSS 목차
    검색: Ctrl + F → 섹션 기호 또는 기능명
@@ -346,7 +353,7 @@ nav a:hover {
     outline: 1px solid #ed7813;
 }
 
-@media (min-width: 701px) {
+@media (min-width: 768px) {
     .hero-object:hover img {
         filter:
             brightness(1.08) drop-shadow(0 0 8px #ed781355);
@@ -489,7 +496,7 @@ nav a:hover {
     pointer-events: none;
 }
 
-@media (min-width: 701px) {
+@media (min-width: 768px) {
     .hero-object:hover .hero-point {
         transform: translate(-50%, -50%) scale(1.25);
     }
@@ -647,7 +654,7 @@ nav a:hover {
 
 /* B-BASE-11 | PC 호버 안내선 / 클릭 설명 박스 */
 
-@media (min-width: 701px) {
+@media (min-width: 768px) {
 
     /* 오브젝트별 기본 이름 (hero-object 하위) */
     .hero .hero-leaf {
@@ -876,10 +883,10 @@ nav a:hover {
 
 
 /* ------------------------------------------------------------
-   B-TABLET-1200 | 작은 PC (1200px 이하)
+   B-TABLET-1023 (기존 B-TABLET-1200) | 작은 PC (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1200px) {
+@media (max-width: 1023px) {
 
     .header-inner {
         width: 90%;
@@ -969,8 +976,8 @@ nav a:hover {
 
 }
 
-/* B-TABLET-980 | 작은 PC (980px 이하) */
-@media (max-width: 980px) {
+/* B-TABLET-1023 (기존 B-TABLET-980) | 작은 PC (1023px 이하) */
+@media (max-width: 1023px) {
 
     .hero {
         min-height: 800px;
@@ -1049,13 +1056,13 @@ nav a:hover {
 
 
 /* ------------------------------------------------------------
-   B-MOBILE | 모바일 메인페이지 (700px 이하)
+   B-MOBILE | 모바일 메인페이지 (767px 이하)
 ------------------------------------------------------------ */
 header .mobile-menu {
     display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
 
     /* B-MOBILE-01 | 헤더 및 햄버거 메뉴 */
     .header-inner {
@@ -1575,14 +1582,14 @@ header .mobile-menu {
 
 
 /* PC: 선택된 라디오 카드만 넓게 */
-@media (width > 900px) {
+@media (min-width: 1024px) {
     .floor-item:has(.floor-radio:checked) {
         flex-grow: 5.2;
     }
 }
 
 /* 모바일: 기존 체크박스 방식 유지 */
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
     .floor-item:has(.floor-check:checked) {
         flex-grow: 5.2;
     }
@@ -1616,7 +1623,7 @@ header .mobile-menu {
 }
 
 /* 화면 크기에 따라 입력 방식 분리 */
-@media (width > 900px) {
+@media (min-width: 1024px) {
 
     .floor-check,
     .floor-check+.floor-header {
@@ -1624,7 +1631,7 @@ header .mobile-menu {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 
     .floor-radio,
     .floor-header.floor-header-desktop {
@@ -1711,13 +1718,13 @@ header .mobile-menu {
 
 /* 선택된 카드의 콘텐츠만 표시 */
 
-@media (width > 900px) {
+@media (min-width: 1024px) {
     .floor-radio:checked~.floor-content {
         display: block;
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
     .floor-check:checked~.floor-content {
         display: block;
     }
@@ -1789,10 +1796,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   C-TABLET-1100 | 작은 PC (1100px 이하)
+   C-TABLET-1023 (기존 C-TABLET-1100) | 작은 PC (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1023px) {
 
     .world-section {
         padding: 90px 0;
@@ -1855,10 +1862,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   C-MOBILE-900 | 세로형 아코디언 (900px 이하)
+   C-MOBILE-1023 (기존 C-MOBILE-900) | 세로형 아코디언 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 
     /* 상단 소개 세로 정렬 */
 
@@ -2075,10 +2082,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   C-MOBILE-500 | 작은 화면 (500px 이하)
+   C-MOBILE-767 (기존 C-MOBILE-500) | 작은 화면 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 500px) {
+@media (max-width: 767px) {
 
     .world-section {
         padding: 70px 0;
@@ -2134,9 +2141,9 @@ header .mobile-menu {
     }
 }
 
-/* C-MOBILE-ANIMATION | 모바일 아코디언 애니메이션 (900px 이하) */
+/* C-MOBILE-ANIMATION | 모바일 아코디언 애니메이션 (1023px 이하) */
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 
     /* 콘텐츠를 항상 렌더링하고 높이만 변경 */
     .floor-content {
@@ -2200,10 +2207,10 @@ header .mobile-menu {
 }
 
 /* ------------------------------------------------------------
-   C-MOBILE-700 | 모바일 소개 및 레이아웃 (700px 이하)
+   C-MOBILE-767 (기존 C-MOBILE-700) | 모바일 소개 및 레이아웃 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
 
     /* 섹션 전체 */
     .world-section {
@@ -2596,10 +2603,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   D-TABLET-1200 | 작은 PC (1200px 이하)
+   D-TABLET-1023 (기존 D-TABLET-1200) | 작은 PC (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1200px) {
+@media (max-width: 1023px) {
 
     .perspective-title {
         font-size: 80px;
@@ -2622,10 +2629,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   D-TABLET-900 | 중간 화면 (701~900px)
+   D-TABLET-1023 (기존 D-TABLET-900) | 중간 화면 (768~1023px)
 ------------------------------------------------------------ */
 
-@media (min-width: 701px) and (max-width: 900px) {
+@media (min-width: 768px) and (max-width: 1023px) {
 
     .perspective-section {
         padding: 75px 0 90px;
@@ -2710,10 +2717,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   D-MOBILE-700 | 모바일 배치 (700px 이하)
+   D-MOBILE-767 (기존 D-MOBILE-700) | 모바일 배치 (767px 이하)
    제목 → 소개 → 사진/세로 캡션 → 시점 선택 → 결과
 ------------------------------------------------------------ */
-@media (max-width: 700px) {
+@media (max-width: 767px) {
     .perspective-section {
         width: 100%;
         padding: 40px 0 60px;
@@ -3176,10 +3183,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   E-TABLET-900 | 태블릿 (900px 이하)
+   E-TABLET-1023 (기존 E-TABLET-900) | 태블릿 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 
     .archive-section {
         padding: 70px 0;
@@ -3211,7 +3218,7 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   E-MOBILE-700 | 모바일 오브젝트 전시 (700px 이하)
+   E-MOBILE-767 (기존 E-MOBILE-700) | 모바일 오브젝트 전시 (767px 이하)
    9개 오브젝트 자유 배치 + 전시 영역 중앙 영화 장면
 ------------------------------------------------------------ */
 /* E-MOBILE-FOCUS | 클릭 시 스크롤 이동 방지 */
@@ -3231,7 +3238,7 @@ header .mobile-menu {
     pointer-events: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
 
     /* E-MOBILE-LAYOUT | 전체 레이아웃 */
     .archive-section {
@@ -3803,10 +3810,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   F-TABLET-1100 | 태블릿 (1100px 이하)
+   F-TABLET-1023 (기존 F-TABLET-1100) | 태블릿 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1023px) {
 
     .reinterpret-section {
         padding: 75px 0 90px;
@@ -3857,10 +3864,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   F-MOBILE-900 | 모바일 카드 슬라이드 (900px 이하)
+   F-MOBILE-1023 (기존 F-MOBILE-900) | 모바일 카드 슬라이드 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
 
     .reinterpret-section {
         padding: 65px 0 85px;
@@ -4101,10 +4108,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   F-MOBILE-500 | 작은 모바일 (500px 이하)
+   F-MOBILE-767 (기존 F-MOBILE-500) | 작은 모바일 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 500px) {
+@media (max-width: 767px) {
 
     .reinterpret-inner {
         width: calc(100% - 30px);
@@ -4821,10 +4828,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   G-TABLET-1000 | 태블릿 (1000px 이하)
+   G-TABLET-1023 (기존 G-TABLET-1000) | 태블릿 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
 
     .beyond-section {
         padding: 70px 0 90px;
@@ -4856,10 +4863,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   G-MOBILE-600 | 모바일 (600px 이하)
+   G-MOBILE-767 (기존 G-MOBILE-600) | 모바일 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 
     .beyond-section {
         padding: 65px 0 80px;
@@ -5602,10 +5609,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   I-TABLET-1000 | 태블릿 (1000px 이하)
+   I-TABLET-1023 (기존 I-TABLET-1000) | 태블릿 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
 
     .idea-section {
         padding: 85px 0 80px;
@@ -5634,10 +5641,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   I-MOBILE-600 | 모바일 (600px 이하)
+   I-MOBILE-767 (기존 I-MOBILE-600) | 모바일 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 
     /* 작성 섹션 */
 
@@ -6082,10 +6089,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   J-TABLET-1100 | 태블릿 (1100px 이하)
+   J-TABLET-1023 (기존 J-TABLET-1100) | 태블릿 (1023px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 1100px) {
+@media (max-width: 1023px) {
 
     .footer-main {
         width: calc(100% - 10%);
@@ -6128,10 +6135,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   J-MOBILE-700 | 모바일 (700px 이하)
+   J-MOBILE-767 (기존 J-MOBILE-700) | 모바일 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
 
     .footer-main {
         width: calc(100% - 40px);
@@ -6244,10 +6251,10 @@ header .mobile-menu {
 
 
 /* ------------------------------------------------------------
-   J-MOBILE-390 | 작은 모바일 (390px 이하)
+   J-MOBILE-767 (기존 J-MOBILE-390) | 작은 모바일 (767px 이하)
 ------------------------------------------------------------ */
 
-@media (max-width: 390px) {
+@media (max-width: 767px) {
 
     .footer-slogan {
         font-size: 42px;
